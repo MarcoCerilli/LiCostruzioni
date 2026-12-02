@@ -48,9 +48,9 @@ export function Footer() {
 
         {/* CONTATTI */}
         <div>
-          <h4 className="font-bold mb-6 text-white text-sm uppercase tracking-widest flex items-center gap-2">
+          <h2 className="font-bold mb-6 text-white text-sm uppercase tracking-widest flex items-center gap-2">
             <span className="h-px w-4 bg-amber-500"></span> Sede e Uffici
-          </h4>
+          </h2>
           <ul className="space-y-4 text-sm text-slate-300">
             <li className="flex items-start gap-3 font-medium">
               <MapPin className="h-5 w-5 text-amber-500 shrink-0" />
@@ -73,9 +73,9 @@ export function Footer() {
 
        {/* SERVIZI - VERSIONE EVOLUTA */}
         <div>
-          <h4 className="font-bold mb-6 text-white text-sm uppercase tracking-widest flex items-center gap-2">
+          <h2 className="font-bold mb-6 text-white text-sm uppercase tracking-widest flex items-center gap-2">
             <span className="h-px w-4 bg-amber-500"></span> Corporate
-          </h4>
+          </h2>
           <ul className="space-y-3 text-[11px] text-slate-400 font-bold uppercase tracking-wider">
             {/* Sostituiamo il classico link 'ristrutturazioni' con qualcosa di più imprenditoriale */}
             <li>
@@ -110,16 +110,16 @@ export function Footer() {
 
         {/* OPERATIVITÀ */}
         <div>
-          <h4 className="font-bold mb-6 text-white text-sm uppercase tracking-widest flex items-center gap-2">
+          <h2 className="font-bold mb-6 text-white text-sm uppercase tracking-widest flex items-center gap-2">
             <span className="h-px w-4 bg-amber-500"></span> Operatività
-          </h4>
+          </h2>
           <div className="flex flex-col gap-3">
             <p className="text-xs text-slate-400 leading-relaxed">
-              Coordiniamo cantieri civili, residenziali e commerciali in tutto il Lazio, nel Centro Italia e, per grandi commesse, sull&apos;intero territorio nazionale.
+              Coordiniamo cantieri civili, residenziali e commerciali su tutto il territorio del Lazio con maestranze dirette e mezzi di proprietà.
             </p>
             <div className="p-3.5 bg-white/5 rounded-xl border border-white/5">
               <p className="text-[11px] text-slate-300 leading-relaxed italic">
-                Maestranze dirette, mezzi di proprietà e Attestazione SOA ci permettono di gestire opere complesse con logistica integrata.
+                Logistica integrata e Attestazione SOA ci permettono di gestire opere complesse con direzione tecnica centralizzata.
               </p>
             </div>
           </div>
@@ -127,7 +127,7 @@ export function Footer() {
       </div>
 
       {/* BOTTOM STRIP */}
-      <div className="max-w-7xl mx-auto px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold text-slate-600 uppercase tracking-[0.2em]">
+      <div className="max-w-7xl mx-auto px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">
         <div className="text-center md:text-left">
           © {new Date().getFullYear()} L.I-Costruzioni SRL • P.IVA 03144440595 • Impresa Edile Certificata SOA
         </div>

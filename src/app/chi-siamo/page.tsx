@@ -172,12 +172,12 @@ export default function AboutPage() {
         {/* SEZIONE 3: PARTNER & FORNITORI CERTIFICATI */}
         <section className="mb-24 px-4">
           <div className="text-center mb-10">
-            <span className="text-slate-400 font-black uppercase tracking-[0.25em] text-[10px] block mb-2">
+            <span className="text-slate-600 font-black uppercase tracking-[0.25em] text-[10px] block mb-2">
               Qualità dei Materiali
             </span>
-            <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">
+            <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">
               Partner Tecnici & Fornitori Selezionati
-            </h3>
+            </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {partners.map((p, i) => (

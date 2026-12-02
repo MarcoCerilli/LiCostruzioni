@@ -38,6 +38,7 @@ export function ProjectsGrid() {
           <button
             key={category}
             type="button"
+            aria-pressed={filter === category}
             onClick={() => setFilter(category)}
             className={`px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all duration-300 border-2 ${
               filter === category
@@ -133,7 +134,7 @@ export function ProjectsGrid() {
                       );
                       setOpen(true);
                     }}
-                    className="text-[10px] font-bold uppercase tracking-wider text-slate-400 hover:text-slate-900 transition-colors"
+                    className="text-[10px] font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors"
                   >
                     Galleria
                   </button>

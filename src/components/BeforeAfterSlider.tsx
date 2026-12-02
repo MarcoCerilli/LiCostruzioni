@@ -117,6 +117,7 @@ export function BeforeAfterSlider({
           value={sliderPosition}
           onChange={(e) => setSliderPosition(parseFloat(e.target.value))}
           aria-label="Confronta prima e dopo i lavori"
+          aria-valuetext={`${Math.round(sliderPosition)}% stato prima dei lavori`}
           className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30 touch-none"
         />
       </div>

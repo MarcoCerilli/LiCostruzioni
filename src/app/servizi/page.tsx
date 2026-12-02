@@ -214,9 +214,9 @@ export default function ServicesPage() {
                       <Award className="text-slate-900 h-6 w-6" />
                     </div>
                     <div>
-                      <h4 className="text-white font-black text-sm uppercase">
+                      <h3 className="text-white font-black text-sm uppercase">
                         Attestazione SOA
-                      </h4>
+                      </h3>
                       <p className="text-amber-400 text-xs font-mono font-bold mt-0.5">
                         N. 8148/69/07 del 20/07/2026
                       </p>
@@ -252,13 +252,13 @@ export default function ServicesPage() {
                     },
                   ].map((step, idx) => (
                     <div key={idx} className="flex gap-6 group">
-                      <span className="text-sm font-black text-slate-700 group-hover:text-amber-500 transition-colors pt-1">
+                      <span className="text-sm font-black text-slate-400 group-hover:text-amber-500 transition-colors pt-1">
                         {step.n}
                       </span>
                       <div className="space-y-1">
-                        <h4 className="font-bold text-white uppercase text-[11px] tracking-widest">
+                        <h3 className="font-bold text-white uppercase text-[11px] tracking-widest">
                           {step.t}
-                        </h4>
+                        </h3>
                         <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
                           {step.d}
                         </p>
@@ -287,12 +287,12 @@ export default function ServicesPage() {
         {/* Banner Finale CTA */}
         <div className="text-center space-y-6 py-10 border-t border-slate-100">
           <div className="space-y-3 px-4">
-            <h3 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tighter uppercase">
+            <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tighter uppercase">
               Hai un <span className="text-amber-500">Progetto</span> in mente?
-            </h3>
+            </h2>
             <p className="text-slate-500 text-base md:text-lg font-medium max-w-xl mx-auto">
-              Siamo operativi nel Lazio, nel Centro Italia e su grandi commesse
-              per sopralluoghi tecnici gratuiti.
+              Siamo operativi su tutto il territorio del Lazio per sopralluoghi
+              tecnici gratuiti.
             </p>
           </div>
 

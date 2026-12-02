@@ -84,6 +84,7 @@ export function ContactForm() {
           name="_honey"
           className="hidden"
           tabIndex={-1}
+          aria-hidden="true"
           autoComplete="off"
         />
 
@@ -99,6 +100,7 @@ export function ContactForm() {
               id="nome"
               name="nome"
               placeholder="Mario Rossi"
+              autoComplete="name"
               required
               className="h-12 rounded-xl bg-slate-50 border-slate-200 focus:ring-amber-500 transition-all"
             />
@@ -115,6 +117,7 @@ export function ContactForm() {
               name="telefono"
               type="tel"
               placeholder="+39 3XX XXX XXXX"
+              autoComplete="tel"
               required
               className="h-12 rounded-xl bg-slate-50 border-slate-200 focus:ring-amber-500 transition-all"
             />
@@ -133,6 +136,7 @@ export function ContactForm() {
             name="email"
             type="email"
             placeholder="mario.rossi@esempio.it"
+            autoComplete="email"
             required
             className="h-12 rounded-xl bg-slate-50 border-slate-200 focus:ring-amber-500 transition-all"
           />

@@ -17,7 +17,7 @@ interface HeroProps {
 export function Hero({ city }: HeroProps) {
 
   const subtitle =
-    "Dal 1990 realizziamo ristrutturazioni complete, nuove costruzioni e riqualificazioni complesse nel Lazio, nel Centro Italia e su grandi commesse nazionali. Direzione tecnica diretta, maestranze interne e tempi certi con Attestazione SOA.";
+    "Dal 1990 realizziamo ristrutturazioni complete, nuove costruzioni e riqualificazioni complesse in tutto il Lazio. Direzione tecnica diretta, maestranze interne e tempi certi con Attestazione SOA.";
 
   const heroBg = PlaceHolderImages.find((img) => img.id === "hero-industrial");
   const heroCardProject = "/progetti/terracina-sala-hd.jpg";

@@ -29,6 +29,21 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
+  // Chiudi il menu mobile con tasto Escape
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
+
+  const checkIsActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+
   const isTransparent = isDarkHeroPage && !isScrolled && !isMobileMenuOpen;
 
   const navLinks = [
@@ -106,7 +121,7 @@ export function Navbar() {
 
                 {/* SEO SAFE-GUARD: Google legge questo, l'utente vede il brand sopra */}
                 <span className="sr-only">
-                  Impresa edile operante in tutto il Lazio, Centro Italia e su grandi commesse nazionali: Roma, Latina, Terracina, Sabaudia, San Felice Circeo e Fondi.
+                  Impresa edile e General Contractor operante in tutto il Lazio: Roma, Latina, Terracina, Sabaudia, San Felice Circeo e Fondi.
                 </span>
               </div>
             </div>
@@ -120,11 +135,12 @@ export function Navbar() {
             )}
           >
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = checkIsActive(link.href);
               return (
                 <li key={link.name}>
                   <Link
                     href={link.href}
+                    aria-current={isActive ? "page" : undefined}
                     className={cn(
                       "text-sm uppercase tracking-wide relative py-1 transition-colors hover:text-amber-500 group/link",
                       isActive &&
@@ -160,6 +176,7 @@ export function Navbar() {
 
             {/* BOTTONE HAMBURGER */}
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={cn(
                 "p-2 rounded-lg md:hidden transition-colors shrink-0",
@@ -167,6 +184,8 @@ export function Navbar() {
                   ? "text-white hover:bg-white/10"
                   : "text-slate-900 hover:bg-slate-100",
               )}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-menu"
               aria-label={isMobileMenuOpen ? "Chiudi menu" : "Apri menu"}
             >
               {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -176,36 +195,42 @@ export function Navbar() {
       </nav>
       {/* MENU MOBILE OVERLAY */}
       <div
+        id="mobile-nav-menu"
+        aria-hidden={!isMobileMenuOpen}
         className={cn(
           "fixed inset-0 z-[90] bg-white transition-all duration-500 ease-in-out md:hidden flex flex-col pt-32 px-6 sm:px-8 overflow-y-auto overflow-x-hidden w-full max-w-[100vw]",
-          isMobileMenuOpen ? "translate-x-0" : "translate-x-full",
+          isMobileMenuOpen
+            ? "translate-x-0 visible pointer-events-auto"
+            : "translate-x-full invisible pointer-events-none",
         )}
       >
         <ul className="flex flex-col gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href} className="border-b border-slate-100 pb-4">
-              <Link
-                href={link.href}
-                className="flex items-center justify-between group"
-              >
-                <span
-                  className={cn(
-                    "text-3xl font-black tracking-tighter transition-colors",
-                    pathname === link.href
-                      ? "text-amber-600"
-                      : "text-slate-900",
-                  )}
+          {navLinks.map((link) => {
+            const isActive = checkIsActive(link.href);
+            return (
+              <li key={link.href} className="border-b border-slate-100 pb-4">
+                <Link
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className="flex items-center justify-between group"
                 >
-                  {link.name}
-                </span>
-                <ChevronRight className="text-amber-500 group-hover:translate-x-2 transition-transform" />
-              </Link>
-            </li>
-          ))}
+                  <span
+                    className={cn(
+                      "text-3xl font-black tracking-tighter transition-colors",
+                      isActive ? "text-amber-600" : "text-slate-900",
+                    )}
+                  >
+                    {link.name}
+                  </span>
+                  <ChevronRight className="text-amber-500 group-hover:translate-x-2 transition-transform" />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="mt-auto mb-12 space-y-6">
-          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-600">
             Contatti Diretti
           </p>
           <div className="flex flex-col gap-2">
@@ -215,7 +240,12 @@ export function Navbar() {
             >
               Cell: 324.8643886 Luca
             </a>
-            <p className="text-slate-500">licostruzioni.luca@gmail.com</p>
+            <a
+              href="mailto:licostruzioni.luca@gmail.com"
+              className="text-slate-600 hover:text-amber-600 transition-colors"
+            >
+              licostruzioni.luca@gmail.com
+            </a>
           </div>
           <Button
             className="w-full bg-amber-500 text-slate-950 font-bold h-12 rounded-xl text-sm shadow-md hover:bg-amber-400 hover:text-slate-950 active:scale-95 transition-all duration-300 border-none flex items-center justify-center"

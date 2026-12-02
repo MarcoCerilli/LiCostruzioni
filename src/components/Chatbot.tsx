@@ -89,9 +89,14 @@ export function Chatbot() {
   };
 
   useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
-    }
+    if (!isOpen) return;
+    scrollToBottom();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [messages, isOpen]);
 
   const handleSend = async () => {
@@ -136,7 +141,11 @@ export function Chatbot() {
     <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-[70] flex flex-col items-end gap-2.5 font-sans pointer-events-none">
       {/* FINESTRA DIALOGO CHAT */}
       {isOpen && (
-        <Card className="pointer-events-auto w-[310px] sm:w-[360px] h-[460px] flex flex-col shadow-2xl border border-amber-200/80 animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300 overflow-hidden rounded-2xl bg-white mb-1">
+        <Card
+          role="dialog"
+          aria-label="Consulenza Tecnica L.I-Costruzioni"
+          className="pointer-events-auto w-[310px] sm:w-[360px] h-[460px] flex flex-col shadow-2xl border border-amber-200/80 animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300 overflow-hidden rounded-2xl bg-white mb-1"
+        >
           {/* Header Chat */}
           <div className="bg-slate-950 p-3.5 flex justify-between items-center shrink-0 border-b border-amber-500/20 text-white">
             <div className="flex items-center gap-2.5">
@@ -147,9 +156,9 @@ export function Chatbot() {
                 <HardHat className="h-4 w-4" />
               </div>
               <div className="leading-tight">
-                <h3 className="font-bold text-xs tracking-tight uppercase text-white flex items-center gap-1.5">
+                <p className="font-bold text-xs tracking-tight uppercase text-white flex items-center gap-1.5">
                   Consulenza Tecnica
-                </h3>
+                </p>
                 <p className="text-[8px] text-amber-400 font-bold tracking-[0.2em] uppercase">
                   L.I-Costruzioni SRL
                 </p>
@@ -167,7 +176,11 @@ export function Chatbot() {
           </div>
 
           {/* Area Messaggi */}
-          <div className="flex-grow overflow-y-auto p-4 space-y-3 bg-slate-50/70">
+          <div
+            aria-live="polite"
+            aria-relevant="additions"
+            className="flex-grow overflow-y-auto p-4 space-y-3 bg-slate-50/70"
+          >
             {messages.map((msg, i) => (
               <div
                 key={i}
@@ -230,7 +243,7 @@ export function Chatbot() {
                 <Send className="h-3 w-3" aria-hidden="true" />
               </Button>
             </div>
-            <p className="text-[9px] text-slate-400 text-center">
+            <p className="text-[9px] text-slate-500 text-center">
               Dati usati solo per ricontattarti •{" "}
               <Link href="/privacy" className="underline hover:text-amber-600">
                 Privacy

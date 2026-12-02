@@ -139,7 +139,6 @@ export default function RootLayout({
     ],
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Lazio" },
-      { "@type": "Country", "name": "Italia" },
       { "@type": "City", "name": "Terracina" },
       { "@type": "City", "name": "Roma" },
       { "@type": "City", "name": "Latina" },
@@ -201,8 +200,14 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased flex flex-col min-h-screen selection:bg-amber-100 selection:text-amber-900 pb-16 md:pb-0">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-slate-950 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-xs focus:font-bold focus:shadow-lg"
+        >
+          Salta al contenuto principale
+        </a>
         <Navbar />
-        <main className="flex-grow">
+        <main id="main-content" className="flex-grow">
           {children}
           <SpeedInsights />
         </main>

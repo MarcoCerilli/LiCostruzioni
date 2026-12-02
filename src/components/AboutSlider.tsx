@@ -16,6 +16,9 @@ export function AboutSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % sliderImages.length);
     }, 4000);
@@ -48,7 +51,7 @@ export function AboutSlider() {
             &ldquo;L&apos;ingegneria del costruire, la passione del creare.&rdquo;
           </p>
 
-          <div className="flex gap-2">
+          <div className="flex gap-2" aria-hidden="true">
             {sliderImages.map((_, i) => (
               <div
                 key={i}

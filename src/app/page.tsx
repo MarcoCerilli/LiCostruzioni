@@ -184,10 +184,10 @@ export default function HomePage() {
             </div>
             <div>
               <p className="text-sm md:text-base font-black text-white leading-none uppercase">
-                Lazio &amp; Oltre
+                Lazio
               </p>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Operatività Estesa
+                Operatività Regionale
               </p>
             </div>
           </div>
@@ -391,9 +391,9 @@ export default function HomePage() {
                     <CheckCircle2 size={16} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-slate-900 uppercase tracking-wide">
+                    <h3 className="text-xs font-black text-slate-900 uppercase tracking-wide">
                       Direzione Unica
-                    </h4>
+                    </h3>
                     <p className="text-slate-500 text-[11px] mt-0.5">
                       Referente tecnico diretto senza intermediari.
                     </p>
@@ -405,9 +405,9 @@ export default function HomePage() {
                     <CheckCircle2 size={16} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-slate-900 uppercase tracking-wide">
+                    <h3 className="text-xs font-black text-slate-900 uppercase tracking-wide">
                       Tempi Certificati
-                    </h4>
+                    </h3>
                     <p className="text-slate-500 text-[11px] mt-0.5">
                       Cronoprogramma vincolante e SOA.
                     </p>
@@ -568,9 +568,9 @@ export default function HomePage() {
                 e gestione integrata.
               </p>
               <p className="text-sm">
-                Operiamo in tutto il Lazio, nel Centro Italia e su grandi
-                commesse con attrezzature di proprietà, personale altamente
-                qualificato e attestazione <strong>SOA N. 8148/69/07</strong>.
+                Operiamo su tutto il territorio del Lazio con attrezzature di
+                proprietà, personale altamente qualificato e attestazione{" "}
+                <strong>SOA N. 8148/69/07</strong>.
               </p>
             </div>
 
