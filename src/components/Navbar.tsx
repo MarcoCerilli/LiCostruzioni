@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Menu, X, ChevronRight, Globe2, MapPin, Globe } from "lucide-react"; // Importati per il toggle
+import { Menu, X, ChevronRight, Globe } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -86,7 +86,7 @@ export function Navbar() {
                     : "text-base sm:text-lg text-slate-900",
                 )}
               >
-                L.I - Costruzioni <span className="text-amber-500">SRL</span>
+                L.I-Costruzioni <span className="text-amber-500">SRL</span>
               </span>
 
               <div
@@ -101,12 +101,12 @@ export function Navbar() {
 
                 <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.1em] sm:tracking-[0.2em] flex items-center gap-1.5 truncate">
                   <Globe size={10} className="text-amber-500 shrink-0" />
-                  <span className="truncate">Cantieri e Sviluppo · Area Lazio</span>
+                  <span className="truncate">General Contractor · Costruzioni &amp; Ristrutturazioni</span>
                 </span>
 
                 {/* SEO SAFE-GUARD: Google legge questo, l'utente vede il brand sopra */}
                 <span className="sr-only">
-                  Impresa edile specializzata a Terracina, Roma, Latina, Sabaudia e San Felice Circeo.
+                  Impresa edile operante in tutto il Lazio, Centro Italia e su grandi commesse nazionali: Roma, Latina, Terracina, Sabaudia, San Felice Circeo e Fondi.
                 </span>
               </div>
             </div>
@@ -149,10 +149,10 @@ export function Navbar() {
             <Button
               asChild
               className={cn(
-                "hidden sm:flex font-black text-[10px] uppercase tracking-[0.2em] shadow-xl transition-all active:scale-95 rounded-full px-8 h-12",
+                "hidden sm:flex font-black text-[10px] uppercase tracking-[0.2em] shadow-md transition-all active:scale-95 rounded-full px-6 h-10",
                 isTransparent
-                  ? "bg-amber-500 text-slate-900 hover:bg-white hover:text-slate-900" // Aggiunto hover esplicito
-                  : "bg-slate-900 text-white hover:bg-amber-600 hover:text-white shadow-slate-200", // Aggiunto hover esplicito
+                  ? "bg-amber-500 text-slate-900 hover:bg-white hover:text-slate-900"
+                  : "bg-slate-900 text-white hover:bg-amber-600 hover:text-white shadow-slate-200",
               )}
             >
               <Link href="/contatti">Richiedi un preventivo</Link>
@@ -218,7 +218,7 @@ export function Navbar() {
             <p className="text-slate-500">licostruzioni.luca@gmail.com</p>
           </div>
           <Button
-            className="w-full bg-amber-500 text-slate-950 font-black h-14 rounded-2xl text-base shadow-lg shadow-amber-500/20 hover:bg-amber-400 hover:text-slate-950 active:scale-95 transition-all duration-300 border-none flex items-center justify-center"
+            className="w-full bg-amber-500 text-slate-950 font-bold h-12 rounded-xl text-sm shadow-md hover:bg-amber-400 hover:text-slate-950 active:scale-95 transition-all duration-300 border-none flex items-center justify-center"
             asChild
           >
             <Link href="/contatti">Richiedi Sopralluogo</Link>

@@ -61,9 +61,9 @@ export default function ThankYouPage() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/"
-            className="group flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-2xl font-black text-lg hover:bg-amber-500 hover:text-slate-900 transition-all shadow-xl shadow-slate-900/10"
+            className="group inline-flex items-center gap-2 bg-slate-900 text-white h-12 px-7 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-amber-500 hover:text-slate-900 transition-all shadow-md"
           >
-            <ArrowLeft className="h-5 w-5 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
             Torna alla Home
           </Link>
           

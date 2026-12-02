@@ -49,11 +49,11 @@ export default function ContactsPage() {
       />
 
       <div className="max-w-7xl mx-auto">
-        <header className="text-center mb-20">
+        <header className="text-center mb-14">
           <span className="text-amber-700 font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">
             Sopralluoghi Gratuiti
           </span>
-          <h1 className="text-4xl md:text-6xl font-black mb-6 text-slate-900 tracking-tighter">
+          <h1 className="text-3xl md:text-5xl font-black mb-5 text-slate-900 tracking-tighter">
             Iniziamo il tuo <span className="text-amber-600">Progetto</span>
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
@@ -80,7 +80,7 @@ export default function ContactsPage() {
                   },
                   {
                     icon: Phone,
-                    label: "Pronto Intervento",
+                    label: "Telefono Diretto",
                     value: "+39 324 864 3886",
                     href: "tel:+393248643886",
                   },

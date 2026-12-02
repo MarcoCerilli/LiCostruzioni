@@ -200,13 +200,13 @@ LIMITE: Max 150 parole.`;
             const telHref = detectedPhone.replace(/[^\d+]/g, "");
 
             const emailRes = await resend.emails.send({
-              from: "Geometra AI L.I-Costruzioni <luca@li-costruzionisrl.it>",
+              from: "Consulenza Tecnica L.I-Costruzioni <luca@li-costruzionisrl.it>",
               to: ["licostruzioni.luca@gmail.com"],
-              subject: `🤖 Nuovo Lead da Geometra AI (${isUmidita ? "Umidità" : "Richiesta Tecnica"})`,
+              subject: `Nuovo Lead dalla Chat del Sito (${isUmidita ? "Umidità" : "Richiesta Tecnica"})`,
               html: `
                 <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
                   <div style="background-color: #0f172a; padding: 20px; text-align: center;">
-                    <h1 style="color: #f59e0b; margin: 0; font-size: 18px; text-transform: uppercase;">Nuovo Lead dal Chatbot AI</h1>
+                    <h1 style="color: #c29243; margin: 0; font-size: 18px; text-transform: uppercase;">Nuovo Contatto dalla Chat del Sito</h1>
                   </div>
                   <div style="padding: 24px; background-color: #ffffff;">
                     <p style="margin: 0 0 12px 0; color: #334155;"><strong>Telefono rilevato:</strong> ${

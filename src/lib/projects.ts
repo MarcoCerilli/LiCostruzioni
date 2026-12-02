@@ -158,7 +158,7 @@ export const projects: ProjectItem[] = [
   {
     id: 5,
     slug: "villa-unifamiliare-sabaudia",
-    title: "Villa Unifamiliare d'Élite",
+    title: "Villa Unifamiliare con Porticato",
     city: "Sabaudia",
     citySlug: "sabaudia",
     type: "Nuova Costruzione",
@@ -187,7 +187,7 @@ export const projects: ProjectItem[] = [
     title: "Recupero Rustico & Opere Murarie",
     city: "San Felice Circeo",
     citySlug: "san-felice-circeo",
-    type: "Ristrutturazione d'Autore",
+    type: "Recupero Conservativo",
     categoryGroup: "Ristrutturazioni",
     scope: "Recupero & Pietra Naturale",
     summary:
@@ -212,7 +212,7 @@ export const projects: ProjectItem[] = [
   {
     id: 7,
     slug: "design-restaurant-lounge-frosinone",
-    title: "Ristrutturazione Design Restaurant & Lounge",
+    title: "Ristrutturazione Ristorante & Locale Commerciale",
     city: "Frosinone",
     type: "Edilizia Commerciale",
     categoryGroup: "Edilizia Commerciale",
@@ -292,7 +292,7 @@ export const projects: ProjectItem[] = [
   {
     id: 10,
     slug: "interior-design-penthouse-itri",
-    title: "Interior Design & Panoramic Penthouse",
+    title: "Ristrutturazione Completa Attico",
     city: "Itri",
     type: "Ristrutturazione Totale",
     categoryGroup: "Ristrutturazioni",

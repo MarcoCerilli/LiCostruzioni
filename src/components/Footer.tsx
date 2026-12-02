@@ -1,19 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Phone, MapPin, ShieldCheck, Award, Globe2 } from 'lucide-react'; 
+import { Mail, Phone, MapPin, ShieldCheck, Award } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function Footer() {
   const logo = PlaceHolderImages.find(img => img.id === 'logo-aziendale');
-  
-  const areas = [
-    { name: "Roma", slug: "roma" },
-    { name: "Latina", slug: "latina" },
-    { name: "Terracina", slug: "terracina" },
-    { name: "Sabaudia", slug: "sabaudia" },
-    { name: "San Felice Circeo", slug: "san-felice-circeo" },
-    { name: "Fondi", slug: "fondi" },
-  ];
 
   return (
     <footer className="bg-slate-950 text-slate-200 pt-16 pb-8 border-t border-white/5">
@@ -39,7 +30,7 @@ export function Footer() {
             </div>
           </Link>
           <p className="text-slate-400 text-sm leading-relaxed mb-6 italic">
-            &ldquo;L&apos;eccellenza costruttiva al servizio delle grandi idee.&rdquo;
+            &ldquo;Solidità costruttiva, maestranze dirette e tempi certi dal 1990.&rdquo;
           </p>
           
           <div className="flex flex-col gap-3">
@@ -88,15 +79,15 @@ export function Footer() {
           <ul className="space-y-3 text-[11px] text-slate-400 font-bold uppercase tracking-wider">
             {/* Sostituiamo il classico link 'ristrutturazioni' con qualcosa di più imprenditoriale */}
             <li>
-              <Link href="/progetti" className="hover:text-white transition-colors flex items-center gap-2">
+              <Link href="/servizi" className="hover:text-white transition-colors flex items-center gap-2">
                 <span className="w-1 h-1 bg-amber-500 rounded-full"></span>
-                Sviluppo & Valorizzazione Asset
+                Nuove Costruzioni &amp; Ristrutturazioni
               </Link>
             </li>
             <li>
               <Link href="/servizi#risanamento" className="hover:text-white transition-colors flex items-center gap-2">
                 <span className="w-1 h-1 bg-amber-500 rounded-full"></span>
-                Ingegneria del Risanamento
+                Risanamento Umidità
               </Link>
             </li>
             <li>
@@ -117,31 +108,19 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* OPERATIVITÀ (NON CLICCABILE PER LOOK INTERNAZIONALE) */}
+        {/* OPERATIVITÀ */}
         <div>
           <h4 className="font-bold mb-6 text-white text-sm uppercase tracking-widest flex items-center gap-2">
-            <span className="h-px w-4 bg-amber-500"></span> Presidio Territoriale
+            <span className="h-px w-4 bg-amber-500"></span> Operatività
           </h4>
-          <div className="flex flex-col gap-2">
-            <p className="text-[10px] text-slate-500 mb-2 leading-tight uppercase font-medium">
-                Coordiniamo cantieri su tutto il territorio regionale:
+          <div className="flex flex-col gap-3">
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Coordiniamo cantieri civili, residenziali e commerciali in tutto il Lazio, nel Centro Italia e, per grandi commesse, sull&apos;intero territorio nazionale.
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2">
-              {areas.map((area) => (
-                <Link
-                  key={area.slug}
-                  href={`/servizi/${area.slug}`}
-                  className="text-[10px] uppercase font-black text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5"
-                >
-                  <Globe2 className="h-3 w-3 text-amber-500/50" />
-                  {area.name}
-                </Link>
-              ))}
-            </div>
-            <div className="mt-4 p-3 bg-white/5 rounded-xl border border-white/5">
-                <p className="text-[9px] text-slate-300 leading-relaxed italic">
-                    Logistica integrata e personale diretto garantiscono operatività immediata in tutto il Lazio.
-                </p>
+            <div className="p-3.5 bg-white/5 rounded-xl border border-white/5">
+              <p className="text-[11px] text-slate-300 leading-relaxed italic">
+                Maestranze dirette, mezzi di proprietà e Attestazione SOA ci permettono di gestire opere complesse con logistica integrata.
+              </p>
             </div>
           </div>
         </div>
@@ -150,7 +129,7 @@ export function Footer() {
       {/* BOTTOM STRIP */}
       <div className="max-w-7xl mx-auto px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold text-slate-600 uppercase tracking-[0.2em]">
         <div className="text-center md:text-left">
-          © {new Date().getFullYear()} L.I-Costruzioni SRL • P.IVA 03144440595 • International Standard Quality
+          © {new Date().getFullYear()} L.I-Costruzioni SRL • P.IVA 03144440595 • Impresa Edile Certificata SOA
         </div>
         <div className="flex gap-8">
           <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>

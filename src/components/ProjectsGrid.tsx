@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { LayoutGrid, Maximize2, Sparkles, ArrowRight } from "lucide-react";
+import { LayoutGrid, Maximize2, Building2, ArrowRight } from "lucide-react";
 import {
   PROJECT_CATEGORIES,
   ProjectCategoryGroup,
@@ -87,7 +87,7 @@ export function ProjectsGrid() {
                 {/* Badge Tipologia */}
                 <div className="absolute top-6 left-6 z-20">
                   <Badge className="bg-slate-950/80 backdrop-blur-md text-white border border-white/15 font-black text-[10px] uppercase tracking-wider px-3 py-1.5 flex items-center gap-1.5 shadow-md">
-                    <Sparkles className="w-3 h-3 text-amber-500" />
+                    <Building2 className="w-3 h-3 text-amber-500" />
                     {project.type}
                   </Badge>
                 </div>

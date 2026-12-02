@@ -58,7 +58,7 @@ const cityContent: Record<string, CityDetail> = {
   roma: {
     name: "Cantieri a Roma",
     desc: "Specializzati in ristrutturazioni di appartamenti di pregio, impianti radianti e gestione cantieri in zone ZTL a Roma.",
-    focus: "Ristrutturazioni Luxury & Condomini",
+    focus: "Appartamenti di Pregio & Condomini",
     intro:
       "Operiamo stabilmente su Roma per ristrutturazioni integrali di appartamenti, attici e locali commerciali, coordinando logistica di cantiere, approvvigionamenti in ambito urbano e pratiche edilizie.",
     localInsights: [
@@ -108,7 +108,7 @@ const cityContent: Record<string, CityDetail> = {
   sabaudia: {
     name: "Edilizia Sabaudia",
     desc: "Interventi su ville unifamiliari e architettura contemporanea a Sabaudia nel rispetto dei vincoli paesaggistici.",
-    focus: "Ville d'Elite & Vincoli Ambientali",
+    focus: "Ville Unifamiliari & Vincoli Ambientali",
     intro:
       "A Sabaudia realizziamo e ristrutturiamo ville unifamiliari, porticati, logge e spazi esterni integrando soluzioni architettoniche contemporanee e attenzione rigorosa al contesto ambientale.",
     localInsights: [
@@ -335,7 +335,7 @@ export default async function LocalServicePage({
           <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
             <Button
               size="lg"
-              className="bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-950 font-black h-14 px-10 rounded-2xl uppercase text-xs tracking-widest"
+              className="bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-950 font-bold h-12 px-7 rounded-xl uppercase text-xs tracking-widest"
               asChild
             >
               <Link href="/contatti">
@@ -549,17 +549,17 @@ export default async function LocalServicePage({
       </section>
 
       {/* CTA Final Section */}
-      <section className="py-24 px-6 bg-slate-200 relative">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-white rounded-[3rem] p-12 md:p-20 text-center shadow-2xl border-b-8 border-b-amber-500">
-            <h2 className="text-3xl md:text-5xl font-black text-slate-950 mb-6 tracking-tighter uppercase">
+      <section className="py-20 px-6 bg-slate-200 relative">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-white rounded-3xl p-8 md:p-12 text-center shadow-xl border-b-4 border-b-amber-500">
+            <h2 className="text-2xl md:text-4xl font-black text-slate-950 mb-4 tracking-tighter uppercase">
               Iniziamo il tuo progetto <br /> a{" "}
               <span className="text-amber-500">{city}</span>
             </h2>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+            <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
               <Button
                 size="lg"
-                className="bg-slate-950 text-white hover:bg-amber-500 hover:text-slate-950 font-black h-16 px-12 rounded-2xl transition-all shadow-xl uppercase text-xs tracking-widest"
+                className="bg-slate-950 text-white hover:bg-amber-500 hover:text-slate-950 font-bold h-12 px-8 rounded-xl transition-all shadow-md uppercase text-xs tracking-widest"
                 asChild
               >
                 <Link href="/contatti">Parla con Luca o Jessica</Link>

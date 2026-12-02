@@ -17,7 +17,8 @@ import {
   ShieldCheck,
   MapPin,
   ArrowRight,
-  Sparkles,
+  Droplets,
+  Layers,
   ArrowUpRight,
   Phone,
 } from "lucide-react";
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   title:
     "General Contractor & Impresa di Costruzioni Lazio | Roma, Latina | L.I-Costruzioni",
   description:
-    "Leader nelle ristrutturazioni d'élite e nuove costruzioni nel territorio laziale. General Contractor specializzato in progetti chiavi in mano tra Roma, Latina e Terracina. Eccellenza tecnica certificata SOA.",
+    "Impresa edile specializzata in ristrutturazioni chiavi in mano e nuove costruzioni nel Lazio. General Contractor operativo tra Roma, Latina e Terracina con Attestazione SOA.",
   alternates: {
     canonical: "/",
   },
@@ -111,12 +112,12 @@ const services = [
   {
     title: "Risanamento & Deumidificazione",
     desc: "Specialisti in diagnostica igrometrica, barriere chimiche e deumidificazione definitiva per murature e immobili storici.",
-    icon: Sparkles,
+    icon: Droplets,
     href: "/servizi#risanamento",
     highlight: "Protocollo Scientifico",
   },
   {
-    title: "Engineering & Valorizzazione Asset",
+    title: "Studio Tecnico & Pratiche Edilizie",
     desc: "Consulenza tecnica integrata per valorizzare il patrimonio immobiliare e gestire pratiche autorizzative complesse.",
     icon: Home,
     href: "/servizi",
@@ -137,7 +138,7 @@ export default function HomePage() {
         <div className="bg-slate-900 rounded-3xl p-6 md:p-8 shadow-2xl border border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           <div className="flex items-center gap-4">
             <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center shrink-0 border border-amber-500/20">
-              <Sparkles className="h-6 w-6 text-amber-500" />
+              <HardHat className="h-6 w-6 text-amber-500" />
             </div>
             <div>
               <p className="text-2xl md:text-3xl font-black text-white leading-none">
@@ -183,10 +184,10 @@ export default function HomePage() {
             </div>
             <div>
               <p className="text-sm md:text-base font-black text-white leading-none uppercase">
-                Lazio & Roma
+                Lazio &amp; Oltre
               </p>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Presidio Regionale
+                Operatività Estesa
               </p>
             </div>
           </div>
@@ -368,13 +369,13 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 text-amber-700 text-[10px] font-black uppercase tracking-widest border border-amber-500/20">
-                <Sparkles size={13} className="text-amber-500" />
+                <Layers size={13} className="text-amber-500" />
                 <span>Case Study Esecutivo • Trasformazione Cantiere</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 uppercase tracking-tight leading-tight">
-                Dalla Struttura Grezza alla{" "}
-                <span className="text-amber-600">Perfezione dell&apos;Opera.</span>
+                Dalla Struttura Grezza{" "}
+                <span className="text-amber-600">all&apos;Opera Finita.</span>
               </h2>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -443,7 +444,7 @@ export default function HomePage() {
                 beforeImage="/progetti/frosinone-cantiere-hd.jpg"
                 afterImage="/progetti/frosinone-ristorante-hd.jpg"
                 beforeAlt="Cantiere in corso prima del completamento"
-                afterAlt="Design Restaurant completato con arredi e finiture d'autore"
+                afterAlt="Locale commerciale ristrutturato e consegnato chiavi in mano"
                 beforeLabel="Stato Grezzo"
                 afterLabel="Locale Consegnato"
               />
@@ -454,7 +455,7 @@ export default function HomePage() {
 
       {/* 5. I 4 PILASTRI DEL METODO L.I-COSTRUZIONI */}
       <section className="py-24 px-6 bg-slate-950 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.08),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(194,146,67,0.08),transparent_50%)]" />
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -558,7 +559,7 @@ export default function HomePage() {
             </span>
             <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 uppercase leading-tight">
               Oltre Trent&apos;Anni di <br />
-              <span className="text-amber-500">Valore Costruttivo nel Lazio</span>
+              <span className="text-amber-500">Solidità e Valore Costruttivo</span>
             </h2>
             <div className="text-slate-600 text-base sm:text-lg leading-relaxed space-y-4">
               <p>
@@ -567,9 +568,9 @@ export default function HomePage() {
                 e gestione integrata.
               </p>
               <p className="text-sm">
-                Operiamo su tutto il territorio laziale con attrezzature di
-                proprietà, personale altamente qualificato e attestazione{" "}
-                <strong>SOA N. 8148/69/07</strong>.
+                Operiamo in tutto il Lazio, nel Centro Italia e su grandi
+                commesse con attrezzature di proprietà, personale altamente
+                qualificato e attestazione <strong>SOA N. 8148/69/07</strong>.
               </p>
             </div>
 
@@ -581,7 +582,7 @@ export default function HomePage() {
                 "Direzione Tecnica Esclusiva",
                 "Certificazione SOA Ufficiale",
                 "Efficienza Energetica A+",
-                "Gestione Patrimoniale Chiavi in Mano",
+                "Gestione Cantiere Chiavi in Mano",
               ].map((item, i) => (
                 <li key={i} className="flex items-center gap-2.5">
                   <CheckCircle2
@@ -598,7 +599,7 @@ export default function HomePage() {
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Button
                 size="lg"
-                className="rounded-xl h-14 px-8 font-black uppercase tracking-widest bg-slate-950 text-white hover:bg-amber-500 hover:text-slate-950 transition-all shadow-xl shadow-slate-900/10 text-xs"
+                className="rounded-xl h-11 px-6 font-bold uppercase tracking-widest bg-slate-950 text-white hover:bg-amber-500 hover:text-slate-950 transition-all shadow-md text-xs"
                 asChild
               >
                 <Link href="/chi-siamo">Scopri il Profilo Aziendale</Link>
@@ -616,54 +617,54 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. CTA FINALE AD ALTO IMPATTO */}
+      {/* 8. CTA FINALE */}
       <section className="py-16 px-6 bg-slate-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-slate-950 rounded-[2.5rem] p-10 md:p-16 text-center shadow-2xl relative overflow-hidden border border-white/10">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.15),transparent_70%)]" />
+        <div className="max-w-5xl mx-auto">
+          <div className="bg-slate-950 rounded-3xl p-8 md:p-12 text-center shadow-2xl relative overflow-hidden border border-white/10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(194,146,67,0.10),transparent_70%)]" />
 
-            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5">
               <span className="text-amber-400 font-mono text-xs font-bold uppercase tracking-widest">
                 Sopralluoghi e Consulenze Tecniche Gratuite
               </span>
-              <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase leading-tight">
+              <h2 className="text-2xl md:text-4xl font-black text-white tracking-tighter uppercase leading-tight">
                 Hai un Progetto da <br />
-                <span className="text-amber-500">Realizzare nel Lazio?</span>
+                <span className="text-amber-500">Realizzare?</span>
               </h2>
               <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
                 Contatta direttamente la nostra direzione tecnica per valutare
                 fattibilità, cronoprogramma e computi estimativi senza impegno.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+              <div className="flex flex-col sm:flex-row gap-3.5 justify-center items-center pt-3">
                 <Button
                   size="lg"
-                  className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-black rounded-2xl uppercase tracking-wider text-sm h-14 px-8 shadow-xl shadow-amber-500/25 w-full sm:w-auto"
+                  className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-bold rounded-xl uppercase tracking-wider text-xs h-12 px-7 shadow-lg shadow-amber-500/15 w-full sm:w-auto"
                   asChild
                 >
                   <Link
                     href="/contatti"
-                    className="flex items-center gap-2.5 justify-center"
+                    className="flex items-center gap-2 justify-center"
                   >
                     <span>Richiedi Sopralluogo</span>
-                    <ArrowRight size={16} />
+                    <ArrowRight size={15} />
                   </Link>
                 </Button>
 
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-2 border-emerald-500/50 text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/60 hover:border-emerald-400 font-bold rounded-2xl uppercase tracking-wider text-sm h-14 px-8 w-full sm:w-auto shadow-lg"
+                  className="border-2 border-emerald-500/50 text-emerald-400 bg-emerald-950/40 hover:bg-emerald-500 hover:text-slate-950 hover:border-emerald-400 font-bold rounded-xl uppercase tracking-wider text-xs h-12 px-7 w-full sm:w-auto shadow-md"
                   asChild
                 >
                   <a
                     href="https://wa.me/393248643886?text=Salve%2C%20vorrei%20richiedere%20un%20sopralluogo%20tecnico"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 justify-center"
+                    className="flex items-center gap-2 justify-center"
                   >
-                    <WhatsAppIcon className="h-5 w-5 text-emerald-400 fill-current" />
-                    <span>WhatsApp Tecnico</span>
+                    <WhatsAppIcon className="!h-6 !w-6 fill-current" />
+                    <span>WhatsApp</span>
                   </a>
                 </Button>
               </div>

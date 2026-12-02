@@ -12,7 +12,6 @@ import {
   ArrowRight,
   Droplets,
   Award,
-  MapPin,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -65,15 +64,6 @@ const allServices = [
     icon: Home,
     desc: "Gestione completa delle manutenzioni per stabili, garantendo decoro e funzionalità.",
   },
-];
-
-const operationalAreas = [
-  { slug: "terracina", label: "Terracina" },
-  { slug: "roma", label: "Roma" },
-  { slug: "latina", label: "Latina" },
-  { slug: "sabaudia", label: "Sabaudia" },
-  { slug: "san-felice-circeo", label: "San Felice Circeo" },
-  { slug: "fondi", label: "Fondi" },
 ];
 
 export default function ServicesPage() {
@@ -135,8 +125,8 @@ export default function ServicesPage() {
             Competenza Tecnica e Certificata
           </span>
           <h1 className="text-4xl md:text-6xl font-black mb-6 text-slate-900 tracking-tighter leading-tight uppercase">
-            Soluzioni Edili ad <br />
-            <span className="text-amber-500">Alta Definizione</span>
+            Costruzioni e <br />
+            <span className="text-amber-500">Ristrutturazioni su Misura</span>
           </h1>
         </div>
 
@@ -196,8 +186,8 @@ export default function ServicesPage() {
 
           <div className="relative aspect-square rounded-[2rem] overflow-hidden shadow-2xl border-4 border-slate-50">
             <Image
-              src="/progetti/cantiere-roma-2.webp"
-              alt="Diagnostica umidità di risalita e impianti L.I-Costruzioni"
+              src="/images/risanamento-umidita.webp"
+              alt="Analisi igrometrica e risanamento umidità di risalita con intonaco deumidificante L.I-Costruzioni"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover transition-transform duration-700 hover:scale-105"
@@ -294,48 +284,22 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        {/* Aree Operative nel Lazio (Internal linking SEO locale) */}
-        <section className="mb-20 bg-white rounded-3xl p-8 md:p-10 border border-slate-100 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <span className="text-amber-600 font-black uppercase tracking-[0.25em] text-[10px] mb-2 block">
-                Presidio Territoriale
-              </span>
-              <h2 className="text-xl md:text-2xl font-black text-slate-900 uppercase tracking-tight">
-                Aree Operative nel Lazio
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {operationalAreas.map((area) => (
-                <Link
-                  key={area.slug}
-                  href={`/servizi/${area.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-slate-700 hover:border-amber-500 hover:text-amber-600 text-[11px] font-black uppercase tracking-wider transition-colors"
-                >
-                  <MapPin className="h-3 w-3 text-amber-500" />
-                  {area.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Banner Finale CTA */}
-        <div className="text-center space-y-8 py-12 border-t border-slate-100">
+        <div className="text-center space-y-6 py-10 border-t border-slate-100">
           <div className="space-y-3 px-4">
-            <h3 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase">
+            <h3 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tighter uppercase">
               Hai un <span className="text-amber-500">Progetto</span> in mente?
             </h3>
             <p className="text-slate-500 text-base md:text-lg font-medium max-w-xl mx-auto">
-              Siamo operativi a Terracina, Roma e Latina per sopralluoghi tecnici
-              gratuiti.
+              Siamo operativi nel Lazio, nel Centro Italia e su grandi commesse
+              per sopralluoghi tecnici gratuiti.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-3.5 justify-center items-center">
             <Button
               size="lg"
-              className="bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-900 font-bold h-14 px-10 rounded-xl transition-all uppercase text-sm"
+              className="bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-900 font-bold h-11 px-7 rounded-xl transition-all uppercase text-xs tracking-wider"
               asChild
             >
               <Link href="/contatti" className="flex items-center gap-2">
@@ -346,7 +310,7 @@ export default function ServicesPage() {
             <Button
               variant="outline"
               size="lg"
-              className="border-2 border-slate-200 text-slate-600 hover:border-slate-900 hover:text-slate-900 font-bold h-14 px-10 rounded-xl transition-all uppercase text-sm bg-white"
+              className="border-2 border-slate-200 text-slate-600 hover:border-slate-900 hover:text-slate-900 font-bold h-11 px-7 rounded-xl transition-all uppercase text-xs tracking-wider bg-white"
               asChild
             >
               <Link href="/progetti">Guarda i Cantieri</Link>

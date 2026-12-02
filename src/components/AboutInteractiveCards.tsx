@@ -90,10 +90,10 @@ export function TeamMemberCard({ member }: { member: TeamMember }) {
           href={`https://wa.me/39${member.phone.replace(/\s+/g, "")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="p-1.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-500 hover:text-white transition-colors"
+          className="p-2 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-500 hover:text-white transition-colors"
           aria-label={`Scrivi a ${member.name} su WhatsApp`}
         >
-          <WhatsAppIcon className="h-4 w-4 fill-current" />
+          <WhatsAppIcon className="h-5 w-5 fill-current" />
         </a>
       </div>
     </div>

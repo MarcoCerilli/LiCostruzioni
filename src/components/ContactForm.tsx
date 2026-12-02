@@ -67,9 +67,9 @@ export function ContactForm() {
   }
 
   return (
-    <Card className="bg-white p-6 md:p-10 border-slate-100 shadow-2xl rounded-[3rem]">
-      <div className="mb-8">
-        <h2 id="form-title" className="text-3xl font-black text-slate-900 mb-2">
+    <Card className="bg-white p-6 md:p-8 border-slate-100 shadow-xl rounded-3xl">
+      <div className="mb-6">
+        <h2 id="form-title" className="text-2xl font-black text-slate-900 mb-1.5">
           Invia la tua Richiesta
         </h2>
         <p className="text-sm text-slate-500">
@@ -206,20 +206,22 @@ export function ContactForm() {
           </label>
         </div>
 
-        <Button
-          type="submit"
-          disabled={isPending}
-          className="w-full font-black text-lg h-16 bg-amber-500 text-slate-900 hover:bg-slate-900 hover:text-white shadow-xl shadow-amber-500/20 transition-all rounded-2xl group"
-        >
-          {isPending ? (
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-          ) : (
-            <>
-              Richiedi Preventivo
-              <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-            </>
-          )}
-        </Button>
+        <div className="pt-2">
+          <Button
+            type="submit"
+            disabled={isPending}
+            className="w-full sm:w-auto sm:min-w-[230px] h-12 px-7 rounded-xl bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-950 font-bold text-xs uppercase tracking-widest shadow-md transition-all group"
+          >
+            {isPending ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <>
+                Richiedi Preventivo
+                <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
+              </>
+            )}
+          </Button>
+        </div>
       </form>
     </Card>
   );

@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  MapPin,
   ShieldCheck,
   Wrench,
 } from "lucide-react";
@@ -130,10 +129,6 @@ export default async function ProjectDetailPage({
               <Badge className="bg-amber-500 text-slate-950 font-black text-[10px] uppercase tracking-widest px-3.5 py-1 border-none">
                 {project.type}
               </Badge>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider">
-                <MapPin className="w-3 h-3 text-amber-400" />
-                {project.city}
-              </span>
             </div>
 
             <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase leading-tight">
@@ -154,19 +149,6 @@ export default async function ProjectDetailPage({
                   Richiedi un Intervento Simile <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
-
-              {project.citySlug && (
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-slate-300 text-slate-700 hover:border-slate-900 rounded-xl uppercase tracking-widest text-xs h-12 px-6"
-                  asChild
-                >
-                  <Link href={`/servizi/${project.citySlug}`}>
-                    Servizi a {project.city}
-                  </Link>
-                </Button>
-              )}
             </div>
           </div>
 
@@ -276,17 +258,17 @@ export default async function ProjectDetailPage({
         </section>
 
         {/* CTA Finale */}
-        <section className="bg-slate-950 rounded-[2.5rem] p-10 md:p-14 text-center shadow-2xl border border-white/10">
-          <h2 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter mb-4">
+        <section className="bg-slate-950 rounded-3xl p-8 md:p-11 text-center shadow-xl border border-white/10">
+          <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tighter mb-3">
             Vuoi realizzare un&apos;opera simile?
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
+          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-7">
             Prenota un sopralluogo tecnico gratuito con la nostra direzione
             lavori per valutare tempi, materiali e computo estimativo.
           </p>
           <Button
             size="lg"
-            className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-black rounded-xl uppercase tracking-widest text-xs h-14 px-9"
+            className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-bold rounded-xl uppercase tracking-widest text-xs h-12 px-7"
             asChild
           >
             <Link href="/contatti" className="inline-flex items-center gap-2">

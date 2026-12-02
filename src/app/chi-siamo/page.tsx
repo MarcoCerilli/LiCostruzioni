@@ -7,7 +7,7 @@ import {
 } from "@/components/AboutInteractiveCards";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -97,7 +97,7 @@ export default function AboutPage() {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
           <div className="order-2 lg:order-1 space-y-6">
             <span className="text-amber-600 font-black uppercase tracking-widest text-[10px] flex items-center gap-2">
-              <Sparkles size={13} /> Oltre 30 Anni di Storia
+              <Award size={13} /> Oltre 30 Anni di Storia
             </span>
             <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase leading-tight">
               L&apos;Ingegneria del Costruire, <br />
@@ -188,10 +188,10 @@ export default function AboutPage() {
 
         {/* SEZIONE 4: CTA CONTATTI */}
         <section className="max-w-4xl mx-auto pb-12">
-          <div className="bg-slate-950 rounded-[2.5rem] p-10 md:p-14 text-center shadow-2xl relative overflow-hidden border border-white/10">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.12),transparent_70%)]" />
-            <div className="relative z-10 space-y-6">
-              <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase leading-tight">
+          <div className="bg-slate-950 rounded-3xl p-8 md:p-12 text-center shadow-2xl relative overflow-hidden border border-white/10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(194,146,67,0.10),transparent_70%)]" />
+            <div className="relative z-10 space-y-5">
+              <h2 className="text-2xl md:text-4xl font-black text-white tracking-tighter uppercase leading-tight">
                 Inizia il tuo Progetto con <br />
                 <span className="text-amber-500">L.I-Costruzioni</span>
               </h2>
@@ -201,11 +201,11 @@ export default function AboutPage() {
               </p>
               <Button
                 size="lg"
-                className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-black rounded-xl uppercase tracking-widest text-xs h-14 px-8 shadow-xl shadow-amber-500/20"
+                className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-bold rounded-xl uppercase tracking-widest text-xs h-12 px-7 shadow-lg shadow-amber-500/15"
                 asChild
               >
                 <Link href="/contatti" className="inline-flex items-center gap-2">
-                  Richiedi Sopralluogo <ArrowRight size={16} />
+                  Richiedi Sopralluogo <ArrowRight size={15} />
                 </Link>
               </Button>
             </div>

@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Building2,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
 } from "lucide-react";
 
 interface HeroProps {
@@ -17,7 +17,7 @@ interface HeroProps {
 export function Hero({ city }: HeroProps) {
 
   const subtitle =
-    "Dal 1990 realizziamo ristrutturazioni d'élite, nuove costruzioni e riqualificazioni complesse in tutto il Lazio. Direzione tecnica diretta, maestranze interne e tempi certi con Attestazione SOA.";
+    "Dal 1990 realizziamo ristrutturazioni complete, nuove costruzioni e riqualificazioni complesse nel Lazio, nel Centro Italia e su grandi commesse nazionali. Direzione tecnica diretta, maestranze interne e tempi certi con Attestazione SOA.";
 
   const heroBg = PlaceHolderImages.find((img) => img.id === "hero-industrial");
   const heroCardProject = "/progetti/terracina-sala-hd.jpg";
@@ -37,7 +37,7 @@ export function Hero({ city }: HeroProps) {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/95 to-slate-950/70" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(245,158,11,0.14),rgba(255,255,255,0))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(194,146,67,0.10),rgba(255,255,255,0))]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
@@ -74,13 +74,13 @@ export function Hero({ city }: HeroProps) {
             </p>
 
             {/* Pulsanti CTA con Icona Ufficiale WhatsApp */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Button
                 size="lg"
-                className="h-14 px-8 font-black text-sm uppercase tracking-wider bg-amber-500 text-slate-950 hover:bg-amber-400 hover:scale-[1.02] transition-all duration-300 shadow-xl shadow-amber-500/25 rounded-2xl"
+                className="h-12 px-6 font-bold text-xs uppercase tracking-wider bg-amber-500 text-slate-950 hover:bg-amber-400 hover:scale-[1.02] transition-all duration-300 shadow-lg shadow-amber-500/15 rounded-xl"
                 asChild
               >
-                <Link href="/contatti" className="flex items-center gap-2.5">
+                <Link href="/contatti" className="flex items-center gap-2">
                   <span>Richiedi Sopralluogo</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -89,24 +89,24 @@ export function Hero({ city }: HeroProps) {
               <Button
                 variant="outline"
                 size="lg"
-                className="h-14 px-7 font-bold text-sm uppercase tracking-wider border-2 border-emerald-500/50 text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/60 hover:border-emerald-400 transition-all backdrop-blur-md rounded-2xl shadow-lg"
+                className="h-12 px-6 font-bold text-xs uppercase tracking-wider border-2 border-emerald-500/50 text-emerald-400 bg-emerald-950/40 hover:bg-emerald-500 hover:text-slate-950 hover:border-emerald-400 transition-all backdrop-blur-md rounded-xl shadow-md"
                 asChild
               >
                 <a
                   href="https://wa.me/393248643886?text=Salve%2C%20vorrei%20informazioni%20per%20un%20sopralluogo%20tecnico%20con%20L.I-Costruzioni"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5"
+                  className="flex items-center gap-2"
                 >
-                  <WhatsAppIcon className="h-5 w-5 text-emerald-400 fill-current" />
-                  <span>WhatsApp Tecnico</span>
+                  <WhatsAppIcon className="!h-6 !w-6 fill-current" />
+                  <span>WhatsApp</span>
                 </a>
               </Button>
 
               <Button
                 variant="ghost"
                 size="lg"
-                className="h-14 px-6 font-bold text-sm uppercase tracking-wider text-slate-300 hover:text-white hover:bg-white/10 transition-all rounded-2xl"
+                className="h-12 px-5 font-bold text-xs uppercase tracking-wider text-slate-300 hover:text-white hover:bg-white/10 transition-all rounded-xl"
                 asChild
               >
                 <Link href="/progetti">
@@ -150,7 +150,7 @@ export function Hero({ city }: HeroProps) {
 
               {/* Tag discreto e compatto nell'angolo superiore, senza invadere la foto */}
               <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-white text-[9px] font-bold uppercase tracking-widest shadow-lg flex items-center gap-1.5 pointer-events-none">
-                <Sparkles size={11} className="text-amber-400" />
+                <Building2 size={11} className="text-amber-400" />
                 <span>Opere & Realizzazioni</span>
               </div>
             </div>

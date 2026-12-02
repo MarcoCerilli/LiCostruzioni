@@ -18,7 +18,7 @@ export function BeforeAfterSlider({
   beforeImage = "/progetti/frosinone-cantiere-hd.jpg",
   afterImage = "/progetti/frosinone-ristorante-hd.jpg",
   beforeAlt = "Cantiere in corso prima del completamento",
-  afterAlt = "Design Restaurant & Lounge completato con arredi d'autore",
+  afterAlt = "Locale commerciale ristrutturato e consegnato chiavi in mano",
   beforeLabel = "Stato Grezzo",
   afterLabel = "Locale Consegnato",
   className = "",

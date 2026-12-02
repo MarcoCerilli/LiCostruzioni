@@ -138,12 +138,15 @@ export default function RootLayout({
       "General Contracting nel Lazio",
     ],
     "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Lazio" },
+      { "@type": "Country", "name": "Italia" },
       { "@type": "City", "name": "Terracina" },
       { "@type": "City", "name": "Roma" },
       { "@type": "City", "name": "Latina" },
       { "@type": "City", "name": "Sabaudia" },
       { "@type": "City", "name": "San Felice Circeo" },
       { "@type": "City", "name": "Fondi" },
+      { "@type": "City", "name": "Frosinone" },
       { "@type": "City", "name": "Aprilia" },
       { "@type": "City", "name": "Priverno" }
     ],

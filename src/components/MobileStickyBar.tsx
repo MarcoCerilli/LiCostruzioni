@@ -31,7 +31,7 @@ export function MobileStickyBar() {
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors"
           aria-label="Scrivi su WhatsApp"
         >
-          <WhatsAppIcon className="h-5 w-5 text-emerald-400 mb-1 fill-current" />
+          <WhatsAppIcon className="h-6 w-6 text-emerald-400 mb-0.5 fill-current" />
           <span className="text-[10px] font-black uppercase tracking-tight">
             WhatsApp
           </span>
