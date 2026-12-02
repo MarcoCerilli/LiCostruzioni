@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle, ArrowLeft, Calendar, PhoneCall } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Richiesta Inviata",
+  description:
+    "Conferma ricezione richiesta di sopralluogo e preventivo L.I-Costruzioni SRL.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function ThankYouPage() {
   return (

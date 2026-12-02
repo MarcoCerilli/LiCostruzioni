@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, ReactNode } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,11 +10,66 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { chatWithDigitalGeometer } from "@/ai/flows/chat-with-digital-geometer";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { trackEvent } from "@/lib/analytics";
 
 type Message = {
   role: "user" | "model";
   content: string;
 };
+
+function renderInlineBold(text: string): ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-bold text-slate-950">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+function FormattedChatMessage({ content }: { content: string }) {
+  const lines = content.split("\n");
+  const blocks: ReactNode[] = [];
+  let listItems: string[] = [];
+
+  const flushList = (keyPrefix: string) => {
+    if (listItems.length === 0) return;
+    blocks.push(
+      <ul key={keyPrefix} className="list-disc pl-4 space-y-1 my-1.5">
+        {listItems.map((item, idx) => (
+          <li key={idx}>{renderInlineBold(item)}</li>
+        ))}
+      </ul>,
+    );
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    const bulletMatch = line.match(/^[-*•]\s+(.*)$/);
+    if (bulletMatch) {
+      listItems.push(bulletMatch[1]);
+      return;
+    }
+
+    flushList(`ul-${idx}`);
+
+    if (!line) return;
+    blocks.push(
+      <p key={`p-${idx}`} className={blocks.length > 0 ? "mt-1.5" : undefined}>
+        {renderInlineBold(line)}
+      </p>,
+    );
+  });
+
+  flushList("ul-end");
+
+  return <>{blocks.length > 0 ? blocks : content}</>;
+}
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,6 +114,7 @@ export function Chatbot() {
       ]);
 
       if (result.leadCollected) {
+        trackEvent("chatbot_lead_collected");
         toast({
           title: "Richiesta Ricevuta",
           description: "Ti contatteremo presto per il sopralluogo tecnico.",
@@ -66,7 +123,10 @@ export function Chatbot() {
     } catch {
       setMessages((prev) => [
         ...prev,
-        { role: "model", content: "Si è verificato un errore tecnico. Riprova tra poco." },
+        {
+          role: "model",
+          content: "Si è verificato un errore tecnico. Riprova tra poco.",
+        },
       ]);
     } finally {
       setIsLoading(false);
@@ -74,14 +134,17 @@ export function Chatbot() {
   };
 
   return (
-    <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[70] flex flex-col items-end gap-2.5 font-sans pointer-events-none">
+    <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-[70] flex flex-col items-end gap-2.5 font-sans pointer-events-none">
       {/* FINESTRA DIALOGO CHAT */}
       {isOpen && (
         <Card className="pointer-events-auto w-[310px] sm:w-[360px] h-[460px] flex flex-col shadow-2xl border border-amber-200/80 animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300 overflow-hidden rounded-2xl bg-white mb-1">
           {/* Header Chat */}
           <div className="bg-slate-950 p-3.5 flex justify-between items-center shrink-0 border-b border-amber-500/20 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="bg-amber-500 p-1.5 rounded-lg text-slate-950" aria-hidden="true">
+              <div
+                className="bg-amber-500 p-1.5 rounded-lg text-slate-950"
+                aria-hidden="true"
+              >
                 <Bot className="h-4 w-4" />
               </div>
               <div className="leading-tight">
@@ -122,7 +185,11 @@ export function Chatbot() {
                       : "bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-tl-none",
                   )}
                 >
-                  {msg.content}
+                  {msg.role === "model" ? (
+                    <FormattedChatMessage content={msg.content} />
+                  ) : (
+                    msg.content
+                  )}
                 </div>
               </div>
             ))}
@@ -137,8 +204,8 @@ export function Chatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Area Input (Senza alcun bottone sovrapposto) */}
-          <div className="p-3 bg-white border-t border-slate-100 shrink-0">
+          {/* Area Input */}
+          <div className="p-3 bg-white border-t border-slate-100 shrink-0 space-y-1.5">
             <div className="flex items-center gap-2 bg-slate-100 rounded-xl px-3 py-1.5 border border-slate-200/80 focus-within:border-amber-500 focus-within:bg-white transition-all">
               <Input
                 placeholder="Scrivi una domanda o richiedi info..."
@@ -164,13 +231,18 @@ export function Chatbot() {
                 <Send className="h-3 w-3" aria-hidden="true" />
               </Button>
             </div>
+            <p className="text-[9px] text-slate-400 text-center">
+              Dati usati solo per ricontattarti •{" "}
+              <Link href="/privacy" className="underline hover:text-amber-600">
+                Privacy
+              </Link>
+            </p>
           </div>
         </Card>
       )}
 
       {/* PULSANTI FLOTTANTI DI AZIONE */}
       <div className="flex items-center gap-2.5 pointer-events-auto">
-        {/* BOTTONE GEOMETRA AI (Visibile solo quando la finestra è chiusa) */}
         {!isOpen && (
           <button
             type="button"
@@ -188,13 +260,14 @@ export function Chatbot() {
           </button>
         )}
 
-        {/* BOTTONE WHATSAPP */}
+        {/* BOTTONE WHATSAPP DESKTOP (Su mobile è già nella MobileStickyBar) */}
         <a
           href="https://wa.me/393248643886"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackEvent("floating_whatsapp_click")}
           aria-label="Contattaci su WhatsApp"
-          className="flex items-center justify-center rounded-full h-12 w-12 bg-[#25D366] text-white shadow-xl hover:scale-110 transition-all duration-300"
+          className="hidden md:flex items-center justify-center rounded-full h-12 w-12 bg-[#25D366] text-white shadow-xl hover:scale-110 transition-all duration-300"
         >
           <WhatsAppIcon className="h-6 w-6 fill-current" />
         </a>

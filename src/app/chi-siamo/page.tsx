@@ -1,169 +1,97 @@
-"use client";
-
-import { useState } from "react";
+import { Metadata } from "next";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
-import Image from "next/image";
 import {
-  ArrowRight,
-  Phone,
-  HardHat,
-  Ruler,
-  Briefcase,
-  MapPin,
-  CheckCircle2,
-  Award,
-  Sparkles,
-  User,
-} from "lucide-react";
+  PartnerLogo,
+  TeamMember,
+  TeamMemberCard,
+} from "@/components/AboutInteractiveCards";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// --- COMPONENTI INTERNI ---
+export const metadata: Metadata = {
+  title: "Chi Siamo, Direzione Tecnica e Attestazione SOA",
+  description:
+    "Da oltre 30 anni L.I-Costruzioni SRL opera nell'edilizia di pregio nel Lazio con maestranze interne, mezzi propri e Attestazione SOA N. 8148/69/07. Conosci la direzione tecnica: Alfredo, Luca e Jessica Iaboni.",
+  alternates: {
+    canonical: "/chi-siamo",
+  },
+  openGraph: {
+    title: "Chi Siamo & Direzione Tecnica | L.I-Costruzioni SRL",
+    description:
+      "Oltre 30 anni di esperienza in cantiere, direzione lavori diretta e partner certificati Mapei, Kerakoll, Gyproc, Fassa Bortolo e Fischer.",
+    url: "https://www.li-costruzionisrl.it/chi-siamo",
+    type: "website",
+  },
+};
 
-function PartnerLogo({ partner }: { partner: { name: string; src: string } }) {
-  const [hasError, setHasError] = useState(false);
-  return (
-    <div className="group flex justify-center items-center p-4 bg-white rounded-2xl shadow-sm border border-slate-100 h-28 relative transition-all hover:shadow-md hover:scale-105">
-      {!hasError ? (
-        <Image
-          src={partner.src}
-          alt={partner.name}
-          fill
-          sizes="(max-width: 768px) 50vw, 20vw"
-          className="object-contain p-4 transition-all grayscale group-hover:grayscale-0"
-          onError={() => setHasError(true)}
-        />
-      ) : (
-        <span className="text-slate-400 font-bold text-[10px] uppercase italic text-center">
-          {partner.name}
-        </span>
-      )}
-    </div>
-  );
-}
+const team: TeamMember[] = [
+  {
+    name: "Alfredo Iaboni",
+    phone: "339 3274092",
+    roleTitle: "Direzione Tecnica Cantieri",
+    role: "technical",
+    src: "/team/avatar-alfredo.jpg",
+  },
+  {
+    name: "Luca Iaboni",
+    phone: "324 8643886",
+    roleTitle: "Interior Design & Progetti",
+    role: "design",
+    src: "/team/avatar-luca.jpg",
+  },
+  {
+    name: "Jessica Iaboni",
+    phone: "389 5996660",
+    roleTitle: "Amministrazione & Contratti",
+    role: "admin",
+    src: "/team/avatar-jessica.jpg",
+  },
+];
 
-function TeamMemberCard({
-  member,
-}: {
-  member: {
-    name: string;
-    phone: string;
-    roleTitle: string;
-    role: "technical" | "design" | "admin";
-    src: string;
-  };
-}) {
-  const [hasError, setHasError] = useState(false);
-
-  return (
-    <div className="flex flex-col items-center group bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-      {/* Contenitore Immagine con Badge Icona */}
-      <div className="relative w-40 aspect-square rounded-full mb-5 transition-all group-hover:scale-105">
-        <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-slate-100 shadow-lg bg-slate-100 z-0 group-hover:border-amber-500 transition-colors">
-          {!hasError ? (
-            <Image
-              src={member.src}
-              alt={member.name}
-              fill
-              sizes="160px"
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-110"
-              onError={() => setHasError(true)}
-              priority
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-slate-200 text-slate-400">
-              <User size={48} />
-            </div>
-          )}
-        </div>
-
-        {/* Badge Icona Sovrapposto */}
-        <div className="absolute bottom-1 right-1 w-9 h-9 bg-slate-950 text-amber-500 rounded-xl flex items-center justify-center shadow-lg border-2 border-white z-10 transition-transform group-hover:rotate-12">
-          {member.role === "technical" && <HardHat size={18} />}
-          {member.role === "design" && <Ruler size={18} />}
-          {member.role === "admin" && <Briefcase size={18} />}
-        </div>
-      </div>
-
-      <h3 className="text-lg font-black text-slate-900 mb-1 uppercase tracking-tight text-center">
-        {member.name}
-      </h3>
-      <p className="text-amber-600 font-black text-[10px] uppercase tracking-widest mb-4 text-center">
-        {member.roleTitle}
-      </p>
-
-      {/* Contatti Rapidi */}
-      <div className="flex items-center gap-2 mt-auto w-full justify-center">
-        <a
-          href={`tel:${member.phone.replace(/\s+/g, "")}`}
-          className="inline-flex gap-1.5 items-center text-slate-700 font-bold text-xs hover:text-amber-600 transition-colors border border-slate-200 px-3.5 py-1.5 rounded-full bg-slate-50 hover:bg-white"
-          aria-label={`Chiama ${member.name}`}
-        >
-          <Phone size={12} className="text-amber-500" />
-          <span>{member.phone}</span>
-        </a>
-
-        <a
-          href={`https://wa.me/39${member.phone.replace(/\s+/g, "")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-1.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-500 hover:text-white transition-colors"
-          aria-label={`Scrivi a ${member.name} su WhatsApp`}
-        >
-          <WhatsAppIcon className="h-4 w-4 fill-current" />
-        </a>
-      </div>
-    </div>
-  );
-}
-
-// --- PAGINA PRINCIPALE ---
+const partners = [
+  { name: "Mapei", src: "/logos/mapei.png" },
+  { name: "Kerakoll", src: "/logos/kerakoll.png" },
+  { name: "Gyproc", src: "/logos/gyproc.png" },
+  { name: "Fassa Bortolo", src: "/logos/fassa.png" },
+  { name: "Fischer", src: "/logos/fisher.png" },
+  { name: "Project", src: "/logos/logo-Project.png" },
+];
 
 export default function AboutPage() {
-  const storiaImg = PlaceHolderImages.find((img) => img.id === "storia-azienda");
+  const storiaImg = PlaceHolderImages.find(
+    (img) => img.id === "storia-azienda",
+  );
 
-  const team: Array<{
-    name: string;
-    phone: string;
-    roleTitle: string;
-    role: "technical" | "design" | "admin";
-    src: string;
-  }> = [
-    {
-      name: "Alfredo Iaboni",
-      phone: "339 3274092",
-      roleTitle: "Direzione Tecnica Cantieri",
-      role: "technical",
-      src: "/team/avatar-alfredo.jpg",
-    },
-    {
-      name: "Luca Iaboni",
-      phone: "324 8643886",
-      roleTitle: "Interior Design & Progetti",
-      role: "design",
-      src: "/team/avatar-luca.jpg",
-    },
-    {
-      name: "Jessica Iaboni",
-      phone: "389 5996660",
-      roleTitle: "Amministrazione & Contratti",
-      role: "admin",
-      src: "/team/avatar-jessica.jpg",
-    },
-  ];
-
-  const partners = [
-    { name: "Mapei", src: "/logos/mapei.png" },
-    { name: "Kerakoll", src: "/logos/kerakoll.png" },
-    { name: "Gyproc", src: "/logos/gyproc.png" },
-    { name: "Fassa Bortolo", src: "/logos/fassa.png" },
-    { name: "Fischer", src: "/logos/fisher.png" },
-    { name: "Project", src: "/logos/logo-Project.png" },
-  ];
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.li-costruzionisrl.it/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Chi Siamo",
+        item: "https://www.li-costruzionisrl.it/chi-siamo",
+      },
+    ],
+  };
 
   return (
     <div className="pt-28 md:pt-36 pb-20 px-6 min-h-screen bg-slate-50/50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <div className="max-w-6xl mx-auto">
         {/* SEZIONE 1: STORIA */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
@@ -176,8 +104,11 @@ export default function AboutPage() {
               <span className="text-amber-500">La Passione del Creare.</span>
             </h1>
             <p className="text-base text-slate-600 leading-relaxed max-w-lg">
-              L.I-Costruzioni rappresenta un punto di riferimento per l&apos;edilizia di pregio nel Lazio.
-              Uniamo maestranze interne specializzate, attrezzature moderne di proprietà e attestazione <strong>SOA N. 8148/69/07</strong> per garantire solidità, rispetto dei tempi e trasparenza economica.
+              L.I-Costruzioni rappresenta un punto di riferimento per
+              l&apos;edilizia di pregio nel Lazio. Uniamo maestranze interne
+              specializzate, attrezzature moderne di proprietà e attestazione{" "}
+              <strong>SOA N. 8148/69/07</strong> per garantire solidità,
+              rispetto dei tempi e trasparenza economica.
             </p>
 
             <div className="flex flex-wrap gap-8 py-6 border-t border-slate-200">
@@ -216,7 +147,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* SEZIONE 2: LA DIREZIONE TECNICA & AVATAR TEAM */}
+        {/* SEZIONE 2: LA DIREZIONE TECNICA */}
         <section className="mb-24">
           <div className="text-center mb-14 space-y-3">
             <span className="text-amber-600 font-black uppercase tracking-widest text-[10px] block">
@@ -226,7 +157,8 @@ export default function AboutPage() {
               La Direzione Tecnica
             </h2>
             <p className="text-slate-500 text-sm max-w-xl mx-auto">
-              I referenti diretti per ogni fase del cantiere, dalla progettazione ingegneristica alla consegna delle chiavi.
+              I referenti diretti per ogni fase del cantiere, dalla progettazione
+              ingegneristica alla consegna delle chiavi.
             </p>
           </div>
 
@@ -264,14 +196,15 @@ export default function AboutPage() {
                 <span className="text-amber-500">L.I-Costruzioni</span>
               </h2>
               <p className="text-slate-400 text-sm sm:text-base max-w-lg mx-auto">
-                Prenota un sopralluogo tecnico gratuito direttamente con la nostra direzione lavori.
+                Prenota un sopralluogo tecnico gratuito direttamente con la
+                nostra direzione lavori.
               </p>
               <Button
                 size="lg"
-                className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-black rounded-xl uppercase tracking-widest text-xs h-13 px-8 shadow-xl shadow-amber-500/20"
+                className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-black rounded-xl uppercase tracking-widest text-xs h-14 px-8 shadow-xl shadow-amber-500/20"
                 asChild
               >
-                <Link href="/contatti" className="flex items-center gap-2">
+                <Link href="/contatti" className="inline-flex items-center gap-2">
                   Richiedi Sopralluogo <ArrowRight size={16} />
                 </Link>
               </Button>

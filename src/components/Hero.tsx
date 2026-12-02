@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
@@ -17,9 +15,6 @@ interface HeroProps {
 }
 
 export function Hero({ city }: HeroProps) {
-  const title = city
-    ? `Impresa Edile: Soluzioni e Cantieri di Pregio a ${city}`
-    : "General Contractor & Ingegneria del Costruire";
 
   const subtitle =
     "Dal 1990 realizziamo ristrutturazioni d'élite, nuove costruzioni e riqualificazioni complesse in tutto il Lazio. Direzione tecnica diretta, maestranze interne e tempi certi con Attestazione SOA.";
@@ -61,10 +56,16 @@ export function Hero({ city }: HeroProps) {
 
             {/* Titolo Principale Proporzionato */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-headline tracking-tighter text-white uppercase leading-[1.05]">
-              General Contractor & <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-amber-200">
-                Ingegneria del Costruire
-              </span>
+              {city ? (
+                <>Impresa Edile: Soluzioni e Cantieri di Pregio a {city}</>
+              ) : (
+                <>
+                  General Contractor & <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-amber-200">
+                    Ingegneria del Costruire
+                  </span>
+                </>
+              )}
             </h1>
 
             {/* Sottotitolo Diretto e Autorevole */}

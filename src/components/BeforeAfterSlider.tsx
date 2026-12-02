@@ -75,7 +75,6 @@ export function BeforeAfterSlider({
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center contrast-[1.04] brightness-[1.02]"
-            priority
           />
           <div className="absolute bottom-4 right-4 z-10 px-3.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-white/20 text-white font-black text-[10px] uppercase tracking-widest shadow-xl pointer-events-none">
             {afterLabel}
@@ -93,7 +92,6 @@ export function BeforeAfterSlider({
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center contrast-[1.04] brightness-[1.02]"
-            priority
           />
           <div className="absolute bottom-4 left-4 z-10 px-3.5 py-1 rounded-full bg-amber-500 text-slate-950 font-black text-[10px] uppercase tracking-widest shadow-xl pointer-events-none">
             {beforeLabel}

@@ -91,7 +91,7 @@
 
   /* Gestione Titoli */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-black tracking-tighter text-foreground uppercase;
+    @apply font-headline font-black tracking-tighter text-foreground uppercase;
   }
 }
 

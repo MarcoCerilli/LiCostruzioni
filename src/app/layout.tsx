@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from "next";
-//@ts-ignore
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "@/app/globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Chatbot } from "@/components/Chatbot";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { Toaster } from "@/components/ui/toaster";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
 
 export const viewport: Viewport = {
   themeColor: "#0f172a",
@@ -15,6 +28,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.li-costruzionisrl.it"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Impresa Edile Terracina, Roma, Latina | L.I-Costruzioni SRL",
     template: "%s | L.I-Costruzioni - Edilizia d'Eccellenza",
@@ -71,8 +87,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { MobileStickyBar } from "@/components/MobileStickyBar";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -82,9 +96,13 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ConstructionBusiness",
     "name": "L.I-Costruzioni SRL",
+    "legalName": "L.I-Costruzioni SRL",
+    "vatID": "IT03144440595",
+    "foundingDate": "1990",
+    "email": "licostruzioni.luca@gmail.com",
     "image": "https://www.li-costruzionisrl.it/impresa-edile-costruzioni-lazio.jpg",
     "logo": "https://www.li-costruzionisrl.it/logo.png",
-    "description": "Impresa edile specializzata in ristrutturazioni, costruzioni civili e industriali operante a Terracina, Latina e Roma.",
+    "description": "Impresa edile specializzata in ristrutturazioni chiavi in mano, costruzioni civili ad alta efficienza energetica, risanamento umidità di risalita e consolidamento strutturale operante a Terracina, Latina, Roma e provincia.",
     "url": "https://www.li-costruzionisrl.it",
     "telephone": "+39 324 864 3886",
     "priceRange": "€€-€€€",
@@ -104,9 +122,21 @@ export default function RootLayout({
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "08:00",
-      "closes": "18:00"
+      "opens": "08:30",
+      "closes": "18:30"
     },
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "Attestazione SOA",
+      "name": "Attestazione SOA N. 8148/69/07 del 20/07/2026",
+    },
+    "knowsAbout": [
+      "Ristrutturazioni chiavi in mano",
+      "Costruzioni civili e residenziali classe A+",
+      "Risanamento umidità di risalita e barriere chimiche",
+      "Consolidamento strutturale e antisismica",
+      "General Contracting nel Lazio",
+    ],
     "areaServed": [
       { "@type": "City", "name": "Terracina" },
       { "@type": "City", "name": "Roma" },
@@ -144,17 +174,27 @@ export default function RootLayout({
             "name": "Rifacimento Tetti e Facciate",
             "description": "Interventi di manutenzione straordinaria e miglioramento termico."
           }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Risanamento Umidità di Risalita",
+            "description": "Analisi igrometrica, barriere chimiche idrofobizzanti e intonaci deumidificanti."
+          }
         }
       ]
     }
   };
 
   return (
-    <html lang="it" className="scroll-smooth">
+    <html lang="it" className={`scroll-smooth ${inter.variable} ${plusJakartaSans.variable}`}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="font-sans antialiased flex flex-col min-h-screen selection:bg-amber-100 selection:text-amber-900 pb-16 md:pb-0">

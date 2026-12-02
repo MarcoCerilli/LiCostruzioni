@@ -6,13 +6,13 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 export function Footer() {
   const logo = PlaceHolderImages.find(img => img.id === 'logo-aziendale');
   
-  // Rinominate per essere più autorevoli
   const areas = [
-    'Roma',
-    'Latina',
-    'Terracina',
-    'Sabaudia',
-    'San Felice Circeo'
+    { name: "Roma", slug: "roma" },
+    { name: "Latina", slug: "latina" },
+    { name: "Terracina", slug: "terracina" },
+    { name: "Sabaudia", slug: "sabaudia" },
+    { name: "San Felice Circeo", slug: "san-felice-circeo" },
+    { name: "Fondi", slug: "fondi" },
   ];
 
   return (
@@ -39,7 +39,7 @@ export function Footer() {
             </div>
           </Link>
           <p className="text-slate-400 text-sm leading-relaxed mb-6 italic">
-            "L'eccellenza costruttiva al servizio delle grandi idee."
+            &ldquo;L&apos;eccellenza costruttiva al servizio delle grandi idee.&rdquo;
           </p>
           
           <div className="flex flex-col gap-3">
@@ -128,13 +128,14 @@ export function Footer() {
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               {areas.map((area) => (
-                <span 
-                  key={area} 
-                  className="text-[10px] uppercase font-black text-slate-300 flex items-center gap-1.5"
+                <Link
+                  key={area.slug}
+                  href={`/servizi/${area.slug}`}
+                  className="text-[10px] uppercase font-black text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5"
                 >
                   <Globe2 className="h-3 w-3 text-amber-500/50" />
-                  {area}
-                </span>
+                  {area.name}
+                </Link>
               ))}
             </div>
             <div className="mt-4 p-3 bg-white/5 rounded-xl border border-white/5">

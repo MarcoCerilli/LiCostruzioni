@@ -39,7 +39,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   {
     id: "hero-industrial",
     description: "Cantiere",
-    imageUrl: "/hero.png",
+    imageUrl: "/hero.webp",
     imageHint: "site",
   },
 
@@ -204,7 +204,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
   },
 
   {
-    id: "service-renovation",
+    id: "service-construction-tools",
     description: "Servizi",
     imageUrl: "/progetti/costruzione.webp",
     imageHint: "tools",
@@ -229,18 +229,6 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     imageHint: "site construction",
   },
   // ITRI - Ristrutturazione Soluzione Indipendente
-  {
-    id: "project-itri-1",
-    description: "Itri - Stato originale e cantiere esterno",
-    imageUrl: "/progetti/itri-dopo-1.webp",
-    imageHint: "original exterior",
-  },
-  {
-    id: "project-itri-2",
-    description: "Itri - Restyling facciate e nuovo porticato",
-    imageUrl: "/progetti/itri-prima.webp",
-    imageHint: "modern facade",
-  },
   {
     id: "project-itri-1",
     description: "Itri - Stato originale e cantiere esterno",

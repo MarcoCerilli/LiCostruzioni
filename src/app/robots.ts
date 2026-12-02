@@ -1,22 +1,30 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: '*',
-        allow: '/',
+        userAgent: "*",
+        allow: "/",
         disallow: [
-          '/api/',        // Protegge le rotte dei dati
-          '/admin/',       // Protegge eventuali aree riservate
-          '/private/',     // Cartelle di test o bozze
+          "/api/",
+          "/admin/",
+          "/private/",
+          "/contatti/grazie",
         ],
       },
       {
-        userAgent: 'AdsBot-Google',
-        allow: '/',        // Permette a Google Ads di scansionare le landing page
+        userAgent: [
+          "AdsBot-Google",
+          "OAI-SearchBot",
+          "GPTBot",
+          "PerplexityBot",
+          "ClaudeBot",
+          "Google-Extended",
+        ],
+        allow: "/",
       },
     ],
-    sitemap: 'https://www.li-costruzionisrl.it/sitemap.xml',
-  }
+    sitemap: "https://www.li-costruzionisrl.it/sitemap.xml",
+  };
 }
