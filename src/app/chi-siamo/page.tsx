@@ -37,7 +37,7 @@ const team: TeamMember[] = [
   {
     name: "Luca Iaboni",
     phone: "324 8643886",
-    roleTitle: "Amministratore e Progettista",
+    roleTitle: "Amministratore & Progettista",
     role: "design",
     src: "/team/avatar-luca.jpg",
   },
