@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
               </a>
               , PEC{" "}
               <span className="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">
-                licostruzionisrls@pec.bufetti.it
+                licostruzionisrls@pec.buffetti.it
               </span>
               .
             </p>

@@ -118,12 +118,17 @@ export default function AboutPage() {
                   Anni di Esperienza
                 </p>
               </div>
-              <div>
-                <p className="text-3xl font-black text-slate-900">SOA</p>
+              <Link
+                href="/certificazione-soa"
+                className="group block hover:opacity-80 transition-opacity"
+              >
+                <p className="text-3xl font-black text-slate-900 group-hover:text-amber-600 transition-colors">
+                  SOA
+                </p>
                 <p className="text-[10px] font-bold uppercase tracking-tight text-amber-600">
                   N. 8148/69/07
                 </p>
-              </div>
+              </Link>
               <div>
                 <p className="text-3xl font-black text-slate-900">100%</p>
                 <p className="text-[10px] font-bold uppercase tracking-tight text-amber-600">

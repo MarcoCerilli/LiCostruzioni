@@ -15,14 +15,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // 1. Pagine Istituzionali
-  const staticRoutes = ["", "/servizi", "/progetti", "/contatti", "/chi-siamo"].map(
-    (route) => ({
-      url: `${baseUrl}${route}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: route === "" ? 1.0 : 0.9,
-    }),
-  );
+  const staticRoutes = [
+    "",
+    "/certificazione-soa",
+    "/servizi",
+    "/progetti",
+    "/contatti",
+    "/chi-siamo",
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: route === "" ? 1.0 : route === "/certificazione-soa" ? 0.95 : 0.9,
+  }));
 
   // 2. Pagine SEO Locali (/servizi/[city])
   const cityRoutes = cities.map((city) => ({

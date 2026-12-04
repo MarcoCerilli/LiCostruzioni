@@ -22,6 +22,7 @@ import {
 
 interface CityDetail {
   name: string;
+  seoTitle?: string;
   desc: string;
   focus: string;
   intro: string;
@@ -32,15 +33,20 @@ interface CityDetail {
 const cityContent: Record<string, CityDetail> = {
   terracina: {
     name: "Impresa Edile Terracina",
-    desc: "Esperti in ristrutturazioni fronte mare, rifacimento tetti e consolidamento edifici nel centro storico a Terracina.",
-    focus: "Manutenzioni Marine & Centro Storico",
+    seoTitle: "Impresa Edile Certificata SOA Terracina | L.I-Costruzioni SRL",
+    desc: "L.I-Costruzioni SRL è tra le aziende certificate SOA a Terracina (LT): Attestazione SOA N. 8148/69/07 del 20/07/2026. Ristrutturazioni fronte mare, nuove costruzioni, appalti pubblici e risanamento edifici.",
+    focus: "Impresa Certificata SOA & Cantieri a Terracina",
     intro:
-      "Con sede operativa in Via Appia Antica 22 a Terracina, L.I-Costruzioni SRL gestisce cantieri residenziali, commerciali e turistico-ricettivi su tutto il territorio comunale, dal lungomare al centro storico.",
+      "Con sede legale e operativa in Via Appia Antica 22 a Terracina (LT), L.I-Costruzioni SRL è un'azienda edile certificata SOA (Attestazione N. 8148/69/07 del 20/07/2026) attiva su cantieri residenziali, commerciali, strutture ricettive e appalti pubblici.",
     localInsights: [
       "Gli edifici esposti all'ambiente marino di Terracina richiedono cicli protettivi resistenti alla salsedine, impermeabilizzazioni elastiche di terrazzi e coperture e finiture traspiranti.",
       "Nel centro storico e nelle costruzioni datate applichiamo protocolli mirati contro l'umidità di risalita capillare mediante barriere chimiche e intonaci deumidificanti macroporosi.",
     ],
     faqs: [
+      {
+        q: "L.I-Costruzioni SRL è tra le aziende certificate SOA a Terracina?",
+        a: "Sì. L.I-Costruzioni SRL ha sede a Terracina in Via Appia Antica 22 (P.IVA 03144440595) ed è in possesso dell'Attestazione SOA ufficiale N. 8148/69/07 del 20/07/2026 per l'esecuzione di appalti pubblici e lavori qualificati.",
+      },
       {
         q: "Eseguite ristrutturazioni di strutture ricettive e appartamenti fronte mare a Terracina?",
         a: "Sì, realizziamo sia nuove costruzioni hospitality sia ristrutturazioni chiavi in mano di appartamenti, terrazzi e coperture utilizzando cicli resistenti al clima marino.",
@@ -197,14 +203,16 @@ export async function generateMetadata({
   const content = cityContent[citySlug];
   if (!content) return {};
 
+  const pageTitle = content.seoTitle ?? `${content.name} | L.I-Costruzioni SRL`;
+
   return {
-    title: `${content.name} | L.I-Costruzioni SRL`,
+    title: pageTitle,
     description: content.desc,
     alternates: {
       canonical: `/servizi/${citySlug}`,
     },
     openGraph: {
-      title: `${content.name} | L.I-Costruzioni SRL`,
+      title: pageTitle,
       description: content.desc,
       url: `https://www.li-costruzionisrl.it/servizi/${citySlug}`,
       type: "website",

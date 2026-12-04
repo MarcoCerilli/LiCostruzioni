@@ -224,6 +224,12 @@ export default function ServicesPage() {
                         Abilitati all&apos;esecuzione di appalti pubblici e grandi
                         commesse residenziali.
                       </p>
+                      <Link
+                        href="/certificazione-soa"
+                        className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 text-[10px] font-bold uppercase tracking-wider mt-2 transition-colors"
+                      >
+                        Scopri la Certificazione SOA <ArrowRight className="h-3 w-3" />
+                      </Link>
                     </div>
                   </div>
                 </div>

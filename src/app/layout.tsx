@@ -50,6 +50,8 @@ export const metadata: Metadata = {
     "posa pavimenti e rivestimenti", "impiantistica certificata",
     
     // Keywords Business/Specialistiche
+    "aziende certificate SOA Terracina", "impresa edile certificata SOA Terracina",
+    "imprese edili SOA Latina", "impresa certificata SOA Lazio", "appalti pubblici Terracina",
     "ditta edile affidabile", "restauro conservativo", "edilizia ecosostenibile",
     "bioedilizia Lazio", "manutenzione condomini Latina", "smaltimento macerie",
     "scavi e demolizioni", "progettazione architettonica"
@@ -128,9 +130,13 @@ export default function RootLayout({
     "hasCredential": {
       "@type": "EducationalOccupationalCredential",
       "credentialCategory": "Attestazione SOA",
+      "identifier": "8148/69/07",
       "name": "Attestazione SOA N. 8148/69/07 del 20/07/2026",
+      "description": "Qualificazione ufficiale SOA per l'esecuzione di appalti pubblici, nuove costruzioni e ristrutturazioni strutturate a Terracina e in tutto il Lazio.",
+      "url": "https://www.li-costruzionisrl.it/certificazione-soa",
     },
     "knowsAbout": [
+      "Appalti pubblici e lavori qualificati SOA",
       "Ristrutturazioni chiavi in mano",
       "Costruzioni civili e residenziali classe A+",
       "Risanamento umidità di risalita e barriere chimiche",
