@@ -156,7 +156,7 @@ export default function SoaCertificationPage() {
   };
 
   return (
-    <article className="pt-32 pb-24 px-6 min-h-screen bg-slate-50/50">
+    <article className="pt-28 md:pt-32 pb-20 md:pb-24 px-4 sm:px-6 min-h-screen bg-slate-50/50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -184,26 +184,26 @@ export default function SoaCertificationPage() {
             <span>Attestazione SOA • N. 8148/69/07</span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tighter uppercase leading-tight mb-6">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tighter uppercase leading-tight mb-6">
             Impresa Edile Certificata{" "}
             <span className="text-amber-500">SOA</span> a Terracina e nel Lazio
           </h1>
 
           <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mb-8">
-            <strong>L.I-Costruzioni SRL </strong> unisce oltre trent&apos;anni
+            <strong>L.I-Costruzioni SRL</strong> unisce oltre trent&apos;anni
             di esperienza in cantiere dal 1990 alla qualificazione ufficiale{" "}
             <strong>SOA N. 8148/69/07 del 20/07/2026</strong>: un punto di
             riferimento a Terracina (LT) e in tutto il Lazio per appalti
             pubblici, nuove costruzioni e ristrutturazioni strutturate.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-3.5">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3.5">
             <Button
               size="lg"
-              className="bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-950 font-bold h-12 px-7 rounded-xl uppercase text-xs tracking-wider shadow-md"
+              className="w-full sm:w-auto bg-slate-900 text-white hover:bg-amber-500 hover:text-slate-950 font-bold h-12 px-7 rounded-xl uppercase text-xs tracking-wider shadow-md"
               asChild
             >
-              <Link href="/contatti" className="inline-flex items-center gap-2">
+              <Link href="/contatti" className="inline-flex items-center justify-center gap-2">
                 Richiedi Preventivo o Gara <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -211,7 +211,7 @@ export default function SoaCertificationPage() {
             <Button
               variant="outline"
               size="lg"
-              className="border-slate-300 text-slate-700 hover:bg-white hover:text-slate-900 hover:border-slate-900 font-bold h-12 px-7 rounded-xl uppercase text-xs tracking-wider bg-white"
+              className="w-full sm:w-auto border-slate-300 text-slate-700 hover:bg-white hover:text-slate-900 hover:border-slate-900 font-bold h-12 px-7 rounded-xl uppercase text-xs tracking-wider bg-white"
               asChild
             >
               <Link href="/progetti">Esplora i Cantieri</Link>
@@ -222,7 +222,7 @@ export default function SoaCertificationPage() {
         {/* Scheda Dati Ufficiali Verificabili */}
         <section
           aria-labelledby="dati-soa-ufficiali"
-          className="mb-20 bg-slate-950 text-white rounded-3xl p-8 md:p-12 shadow-2xl border border-white/10"
+          className="mb-16 md:mb-20 bg-slate-950 text-white rounded-3xl p-5 sm:p-8 md:p-12 shadow-2xl border border-white/10"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-white/10">
             <div>
@@ -241,7 +241,7 @@ export default function SoaCertificationPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {[
               {
                 label: "Ragione Sociale",
@@ -262,22 +262,37 @@ export default function SoaCertificationPage() {
               {
                 label: "Posta Elettronica Certificata (PEC)",
                 value: "licostruzionisrls@pec.buffetti.it",
+                isEmail: true,
               },
               {
-                label: "Direzione Tecnica & Contatto",
-                value: "Alfredo, Luca e Jessica Iaboni • +39 324 864 3886",
+                label: "Contatto Diretto",
+                value: "+39 324 864 3886",
+                href: "tel:+393248643886",
               },
             ].map((item) => (
               <div
                 key={item.label}
-                className="p-5 rounded-2xl bg-white/5 border border-white/10"
+                className="p-5 rounded-2xl bg-white/5 border border-white/10 min-w-0"
               >
                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5">
                   {item.label}
                 </p>
-                <p className="text-sm font-bold text-white break-words">
-                  {item.value}
-                </p>
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="block text-sm font-bold text-white hover:text-amber-400 transition-colors whitespace-nowrap"
+                  >
+                    {item.value}
+                  </a>
+                ) : (
+                  <p
+                    className={`text-sm font-bold text-white ${
+                      item.isEmail ? "break-all sm:break-words" : "break-words"
+                    }`}
+                  >
+                    {item.value}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -322,7 +337,7 @@ export default function SoaCertificationPage() {
         </section>
 
         {/* FAQ Tecniche SOA */}
-        <section className="mb-20 bg-white rounded-3xl p-8 md:p-12 border border-slate-200/80 shadow-sm">
+        <section className="mb-16 md:mb-20 bg-white rounded-3xl p-5 sm:p-8 md:p-12 border border-slate-200/80 shadow-sm">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-10">
               <span className="text-amber-600 font-black uppercase tracking-[0.25em] text-[10px] block mb-2">
@@ -337,13 +352,13 @@ export default function SoaCertificationPage() {
               {soaFaqs.map((faq) => (
                 <div
                   key={faq.question}
-                  className="p-6 rounded-2xl bg-slate-50 border border-slate-100"
+                  className="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-100"
                 >
                   <h3 className="text-sm font-black text-slate-900 uppercase tracking-tight mb-2 flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
                     <span>{faq.question}</span>
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed pl-6">
+                  <p className="text-sm text-slate-600 leading-relaxed pl-0 sm:pl-6">
                     {faq.answer}
                   </p>
                 </div>
@@ -353,7 +368,7 @@ export default function SoaCertificationPage() {
         </section>
 
         {/* CTA Finale */}
-        <section className="bg-slate-950 rounded-3xl p-8 md:p-12 text-center shadow-xl border border-white/10">
+        <section className="bg-slate-950 rounded-3xl p-6 sm:p-8 md:p-12 text-center shadow-xl border border-white/10">
           <h2 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter mb-4">
             Cerchi un&apos;impresa certificata{" "}
             <span className="text-amber-500">SOA?</span>
@@ -365,10 +380,10 @@ export default function SoaCertificationPage() {
           </p>
           <Button
             size="lg"
-            className="bg-amber-500 text-slate-950 hover:bg-amber-400 font-bold rounded-xl uppercase tracking-widest text-xs h-12 px-7"
+            className="w-full sm:w-auto bg-amber-500 text-slate-950 hover:bg-amber-400 font-bold rounded-xl uppercase tracking-widest text-xs h-12 px-7"
             asChild
           >
-            <Link href="/contatti" className="inline-flex items-center gap-2">
+            <Link href="/contatti" className="inline-flex items-center justify-center gap-2">
               Contatta la Direzione Tecnica <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
