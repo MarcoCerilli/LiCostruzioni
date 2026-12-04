@@ -190,7 +190,7 @@ export default function SoaCertificationPage() {
           </h1>
 
           <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mb-8">
-            <strong>L.I-Costruzioni SRL</strong> unisce oltre trent&apos;anni
+            <strong>L.I-Costruzioni SRL </strong> unisce oltre trent&apos;anni
             di esperienza in cantiere dal 1990 alla qualificazione ufficiale{" "}
             <strong>SOA N. 8148/69/07 del 20/07/2026</strong>: un punto di
             riferimento a Terracina (LT) e in tutto il Lazio per appalti
