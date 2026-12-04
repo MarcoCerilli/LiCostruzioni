@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Phone, MapPin, ShieldCheck, Award } from 'lucide-react';
+import { Mail, Phone, MapPin, ShieldCheck, Award, ArrowUpRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function Footer() {
@@ -37,14 +37,18 @@ export function Footer() {
             {/* BADGE SOA */}
             <Link
               href="/certificazione-soa"
-              className="inline-flex items-start gap-3 bg-white/5 border border-white/10 hover:border-amber-500/40 transition-colors p-3.5 rounded-2xl"
+              className="group w-full inline-flex items-start gap-3 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-amber-500/50 active:scale-[0.98] transition-all p-3.5 rounded-2xl"
             >
               <ShieldCheck className="text-amber-500 h-5 w-5 shrink-0 mt-0.5" />
-              <div>
+              <div className="min-w-0">
                 <p className="text-[9px] font-black uppercase text-white tracking-widest">Qualificazione</p>
                 <p className="text-[11px] font-bold text-amber-500 uppercase">Certificazione SOA</p>
                 <p className="text-[10px] text-slate-400 font-mono font-medium mt-0.5 tracking-tight">N. 8148/69/07 del 20/07/2026</p>
               </div>
+              <ArrowUpRight
+                className="h-4 w-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-auto mt-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>

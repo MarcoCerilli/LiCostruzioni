@@ -7,7 +7,7 @@ import {
 } from "@/components/AboutInteractiveCards";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -120,12 +120,16 @@ export default function AboutPage() {
               </div>
               <Link
                 href="/certificazione-soa"
-                className="group block hover:opacity-80 transition-opacity"
+                className="group inline-flex flex-col justify-center px-3.5 py-2 -my-2 rounded-2xl bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/20 hover:border-amber-500/50 active:scale-[0.98] transition-all"
               >
-                <p className="text-3xl font-black text-slate-900 group-hover:text-amber-600 transition-colors">
-                  SOA
+                <p className="text-3xl font-black text-slate-900 group-hover:text-amber-700 transition-colors flex items-center gap-1">
+                  <span>SOA</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    aria-hidden="true"
+                  />
                 </p>
-                <p className="text-[10px] font-bold uppercase tracking-tight text-amber-600">
+                <p className="text-[10px] font-bold uppercase tracking-tight text-amber-700">
                   N. 8148/69/07
                 </p>
               </Link>

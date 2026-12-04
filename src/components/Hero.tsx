@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Building2,
   ShieldCheck,
   CheckCircle2,
@@ -46,13 +47,21 @@ export function Hero({ city }: HeroProps) {
           {/* COLONNA SINISTRA: Testi e Azioni */}
           <div className="lg:col-span-7 space-y-6 text-left">
             
-            {/* Trust Pill: SOA + Esperienza */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-amber-500/30 text-amber-400 text-[10px] sm:text-[11px] font-black uppercase tracking-widest backdrop-blur-md shadow-lg shadow-amber-500/5">
+            {/* Trust Pill: SOA + Esperienza (cliccabile) */}
+            <Link
+              href="/certificazione-soa"
+              className="group inline-flex items-center gap-2 sm:gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-amber-500/30 text-amber-400 text-[10px] sm:text-[11px] font-black uppercase tracking-widest backdrop-blur-md shadow-lg shadow-amber-500/5 hover:bg-amber-500/15 hover:border-amber-400/70 active:scale-[0.98] transition-all"
+            >
               <ShieldCheck size={15} className="text-amber-500 shrink-0" />
               <span>Certificazione SOA • N. 8148/69/07</span>
-              <span className="text-slate-500">•</span>
-              <span className="text-slate-300">Dal 1990</span>
-            </div>
+              <span className="text-slate-500 hidden sm:inline">•</span>
+              <span className="text-slate-300 hidden sm:inline">Dal 1990</span>
+              <ArrowUpRight
+                size={13}
+                className="text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+                aria-hidden="true"
+              />
+            </Link>
 
             {/* Titolo Principale Proporzionato */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-headline tracking-tighter text-white uppercase leading-[1.05]">

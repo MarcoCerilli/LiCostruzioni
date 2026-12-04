@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Menu, X, ChevronRight, Globe } from "lucide-react";
+import { Menu, X, ChevronRight, Globe, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -229,7 +229,18 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="mt-auto mb-12 space-y-6">
+        <Link
+          href="/certificazione-soa"
+          className="mt-6 inline-flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-slate-950 text-white border border-amber-500/40 active:scale-[0.98] transition-all"
+        >
+          <span className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider">
+            <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0" />
+            <span>Certificazione SOA • N. 8148/69/07</span>
+          </span>
+          <ArrowUpRight className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
+        </Link>
+
+        <div className="mt-auto mb-12 pt-6 space-y-6">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-600">
             Contatti Diretti
           </p>

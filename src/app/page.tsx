@@ -150,19 +150,26 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center shrink-0 border border-amber-500/20">
+          <Link
+            href="/certificazione-soa"
+            className="group flex items-center gap-4 -m-2 p-2 rounded-2xl hover:bg-white/5 active:bg-white/10 transition-colors"
+          >
+            <div className="h-12 w-12 rounded-2xl bg-amber-500/10 group-hover:bg-amber-500/20 flex items-center justify-center shrink-0 border border-amber-500/20 group-hover:border-amber-400/50 transition-colors">
               <Award className="h-6 w-6 text-amber-500" />
             </div>
-            <div>
-              <p className="text-base md:text-lg font-black text-white leading-none font-mono">
-                SOA Ufficiale
+            <div className="min-w-0">
+              <p className="text-base md:text-lg font-black text-white leading-none font-mono flex items-center gap-1.5 group-hover:text-amber-400 transition-colors">
+                <span>SOA Ufficiale</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-amber-400 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  aria-hidden="true"
+                />
               </p>
               <p className="text-[10px] font-bold text-amber-400 uppercase tracking-wider mt-1">
                 N. 8148/69/07
               </p>
             </div>
-          </div>
+          </Link>
 
           <div className="flex items-center gap-4">
             <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center shrink-0 border border-amber-500/20">
